@@ -3,16 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#12101f">
+    <meta name="theme-color" content="#0a0f24">
     <title>Goodnight貴族計算</title>
     <meta name="description" content="貴族爵位升級費用試算、龍虎鬥、射龍門模擬器，娛樂用途">
     <meta property="og:title" content="Goodnight貴族計算">
     <meta property="og:description" content="貴族爵位升級費用試算、龍虎鬥、射龍門模擬器，娛樂用途">
-    <meta property="og:image" content="https://boyfriendishere.github.io/GN000/GN-OG-banner.png">
+    <meta property="og:image" content="https://boyfriendishere.github.io/GN000/GN-OG-banner.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://boyfriendishere.github.io/GN000/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://boyfriendishere.github.io/GN000/GN-OG-banner.png">
+    <meta name="twitter:image" content="https://boyfriendishere.github.io/GN000/GN-OG-banner.jpg">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👑%3C/text%3E%3C/svg%3E">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-TSZ9L031TC"></script>
     <script>
@@ -31,11 +33,12 @@
             --gold-1: #f6d98a;
             --gold-2: #e2b45a;
             --gold-3: #c9962e;
-            --card-bg: rgba(36, 30, 56, 0.55);
+            --card-bg: rgba(18, 24, 54, 0.58);
             --border: rgba(246, 217, 138, 0.2);
-            --t1: #f2edfa;
-            --t2: rgba(242, 237, 250, 0.66);
-            --t3: rgba(242, 237, 250, 0.4);
+            --t1: #eef1fb;
+            --t2: rgba(238, 241, 251, 0.68);
+            --t3: rgba(238, 241, 251, 0.42);
+            --act: linear-gradient(135deg, #f078ab, #f0a35e); /* 操作按鈕專用 */
             --current-rank-start: #8a7f95;
             --current-rank-end: #b3a8bd;
             --target-rank-start: #00aaff;
@@ -61,10 +64,10 @@
             font-family: 'Noto Sans TC', sans-serif;
             min-height: 100vh;
             background:
-                radial-gradient(900px 620px at 88% -6%, rgba(240,120,171,0.16) 0%, transparent 60%),
-                radial-gradient(760px 560px at -4% 28%, rgba(156,93,240,0.14) 0%, transparent 55%),
-                radial-gradient(900px 700px at 50% 112%, rgba(226,180,90,0.14) 0%, transparent 60%),
-                linear-gradient(175deg, #12101f 0%, #1a1430 46%, #241a38 100%);
+                radial-gradient(900px 620px at 88% -6%, rgba(240,120,171,0.15) 0%, transparent 60%),
+                radial-gradient(760px 560px at -4% 28%, rgba(72,190,255,0.11) 0%, transparent 55%),
+                radial-gradient(900px 700px at 50% 112%, rgba(232,181,77,0.17) 0%, transparent 60%),
+                linear-gradient(175deg, #0a0f24 0%, #111a3b 46%, #1b1a40 100%);
             color: var(--t1);
             display: flex;
             flex-direction: column;
@@ -111,8 +114,9 @@
 
         h1 {
             font-family: 'Noto Sans TC', sans-serif;
-            background: linear-gradient(110deg, var(--current-rank-start) 0%, var(--current-rank-end) 42%, var(--current-rank-start) 84%);
+            background: linear-gradient(110deg, var(--gold-3) 0%, var(--gold-1) 30%, #fff4d6 45%, var(--gold-1) 60%, var(--gold-3) 100%);
             background-size: 230% auto;
+            filter: drop-shadow(0 4px 16px rgba(232,181,77,0.22));
             -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
             text-align: center; font-size: clamp(2rem, 9vw, 2.4rem); margin-bottom: 0; font-weight: 900;
             letter-spacing: 3px; text-indent: 3px; line-height: 1.2; transition: color 0.6s ease;
@@ -157,7 +161,7 @@
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(226,180,90,0.9)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
             background-repeat: no-repeat; background-position: right 20px center; padding-right: 48px; cursor: pointer;
         }
-        select option { background: #241d3a; color: var(--t1); }
+        select option { background: #151c3e; color: var(--t1); }
 
         .current-rank-tag {
             display: inline-block; margin-top: 14px; padding: 8px 22px;
@@ -178,7 +182,7 @@
         }
         .btn-small:hover { border-color: var(--brand-pink); color: var(--brand-pink); transform: translateY(-2px); }
         .btn-small.active {
-            background: linear-gradient(135deg, var(--brand-pink), #f0a35e);
+            background: var(--act);
             color: white; border-color: transparent;
             box-shadow: 0 8px 20px rgba(240,120,171,0.35), 0 1px 0 rgba(255,255,255,0.4) inset; transform: translateY(-2px);
         }
@@ -211,16 +215,30 @@
         }
 
         .result-panel {
-            margin-top: 34px; border-radius: 24px; overflow: hidden;
-            border: 1.5px solid rgba(246,217,138,0.22); background: rgba(255,255,255,0.04);
+            position: relative; margin-top: 34px; border-radius: 24px; overflow: hidden;
+            border: 1.5px solid rgba(246,217,138,0.45);
+            background:
+                radial-gradient(120% 70% at 50% 0%, rgba(246,217,138,0.16) 0%, transparent 62%),
+                linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
             display: none;
-            box-shadow: 0 14px 36px rgba(0,0,0,0.3);
+            box-shadow: 0 18px 44px rgba(0,0,0,0.38), 0 1px 0 rgba(255,255,255,0.08) inset;
             animation: panel-rise 0.5s cubic-bezier(0.22,1,0.36,1) both;
         }
         @keyframes panel-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-        .res-header { padding: 28px 20px 22px; border-bottom: 1.5px dashed rgba(246,217,138,0.2); position: relative; }
-        .res-head-flex { display: flex; align-items: center; justify-content: center; gap: 18px; }
-        .res-head-main { text-align: left; min-width: 0; }
+        .res-header { padding: 22px 20px 24px; border-bottom: 1px solid rgba(246,217,138,0.2); position: relative; }
+        .result-panel::before, .result-panel::after { content: ''; position: absolute; width: 18px; height: 18px; pointer-events: none; opacity: 0.9; }
+        .result-panel::before { top: 12px; left: 12px; border-top: 1.5px solid var(--gold-2); border-left: 1.5px solid var(--gold-2); border-top-left-radius: 8px; }
+        .result-panel::after { bottom: 12px; right: 12px; border-bottom: 1.5px solid var(--gold-2); border-right: 1.5px solid var(--gold-2); border-bottom-right-radius: 8px; }
+        .res-crest { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 18px; }
+        .res-crest i { display: block; height: 1px; width: 34px; background: linear-gradient(90deg, transparent, var(--gold-2), transparent); }
+        .res-crest span {
+            padding: 5px 16px; border-radius: 50px; color: #fff; font-size: 0.78rem; font-weight: 800; letter-spacing: 2px;
+            background: linear-gradient(135deg, var(--target-rank-start), var(--target-rank-end));
+            box-shadow: 0 6px 16px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.35) inset; transition: background 0.6s ease;
+        }
+        .res-head-flex { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+        .res-head-main { text-align: center; min-width: 0; width: 100%; order: -1; }
+        .nw { white-space: nowrap; }
         .progress-ring { position: relative; width: 64px; height: 64px; flex-shrink: 0; }
         .progress-ring svg { width: 64px; height: 64px; transform: rotate(-90deg); display: block; }
         .ring-bg { fill: none; stroke: rgba(255,255,255,0.09); stroke-width: 6; }
@@ -309,11 +327,11 @@
         /* 龍虎鬥 accent */
         .dt-toggle::before { content:''; position:absolute; top:0;left:10%;right:10%;height:2px; background:linear-gradient(90deg,transparent,var(--dragon-border),transparent); }
         .dt-toggle-img { width:56px;height:56px;border-radius:16px;object-fit:cover;border:2px solid rgba(255,255,255,0.25);flex-shrink:0; box-shadow:0 6px 14px rgba(0,0,0,0.35); }
-        .dt-toggle-title { font-family:'Baloo 2','Noto Sans TC',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:2px; color:var(--dragon); }
+        .dt-toggle-title { font-family:'Baloo 2','Noto Sans TC',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:2px; color:var(--gold-1); }
 
         /* 射龍門 accent */
         .slm-toggle::before { content:''; position:absolute; top:0;left:10%;right:10%;height:2px; background:linear-gradient(90deg,transparent,var(--tie-border),transparent); }
-        .slm-toggle-title { font-family:'Baloo 2','Noto Sans TC',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:2px; color:var(--tie); }
+        .slm-toggle-title { font-family:'Baloo 2','Noto Sans TC',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:2px; color:var(--gold-1); }
 
         /* ════════ 遊戲共用內部元件 ════════ */
         .g-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
@@ -333,7 +351,7 @@
         .g-noble-hint { display:none; margin-bottom:12px; padding:10px 16px; background:linear-gradient(180deg,rgba(246,217,138,0.18),rgba(246,217,138,0.07)); border:1.5px solid rgba(246,217,138,0.3); border-radius:14px; font-size:0.78rem; color:var(--t2); text-align:center; line-height:1.7; }
 
         .g-upload-btn { background:rgba(255,255,255,0.06); border:1.5px solid rgba(246,217,138,0.4); border-radius:10px; padding:4px 10px; color:var(--brand-gold); font-family:'Baloo 2','Noto Sans TC',sans-serif; font-size:0.7rem; font-weight:700; cursor:pointer; transition:all 0.2s; }
-        .g-upload-btn:hover { background:var(--brand-gold); color:#241d3a; }
+        .g-upload-btn:hover { background:var(--brand-gold); color:#151c3e; }
 
         .g-timer { margin-bottom:12px; }
         .g-timer-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; }
@@ -394,8 +412,8 @@
         .g-btn-revive:hover { transform: translateY(-2px); }
 
         /* 進度環標註 */
-        .progress-wrap { flex-shrink: 0; }
-        .ring-cap { font-size: 0.6rem; color: var(--t3); letter-spacing: 2px; text-align: center; margin-top: 6px; }
+        .progress-wrap { flex-shrink: 0; display: flex; align-items: center; gap: 10px; }
+        .ring-cap { font-size: 0.66rem; color: var(--t3); letter-spacing: 2px; text-align: center; }
 
         /* 反向試算欄位 */
         .budget-cols { display: flex; gap: 10px; }
@@ -477,8 +495,10 @@
         .slm-cards-area { display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:8px; }
         .slm-card-wrap { text-align:center; }
         .slm-card-label { font-size:0.62rem; color:var(--t2); letter-spacing:1px; margin-bottom:5px; }
-        .slm-width-hint { text-align:center; font-size:0.75rem; color:var(--tie); margin-bottom:12px; font-family:'Baloo 2','Noto Sans TC',sans-serif; font-weight:700; letter-spacing:0.5px; }
+        .slm-width-hint { text-align:center; font-size:0.75rem; color:var(--gold-1); margin-bottom:6px; font-family:'Baloo 2','Noto Sans TC',sans-serif; font-weight:700; letter-spacing:0.5px; }
 
+        .slm-rule-note { text-align:center; font-size:0.66rem; color:var(--t2); margin-bottom:12px; letter-spacing:0.3px; }
+        .tag-new { display:inline-block; margin-right:6px; padding:1px 8px; border-radius:50px; background:var(--act); color:#fff; font-size:0.6rem; font-weight:800; letter-spacing:1px; vertical-align:1px; }
         .slm-zone { flex:1; border-radius:16px; padding:12px 6px 10px; text-align:center; cursor:pointer; transition:all 0.25s cubic-bezier(0.4,0,0.2,1); user-select:none; border-width:2px; border-style:solid; }
         .slm-zone:active { transform:scale(0.97); }
         .slm-zone-hit  { background:rgba(16,185,129,0.1);  border-color:rgba(16,185,129,0.38); }
@@ -516,9 +536,9 @@
         .slm-result-payout { font-size:0.82rem; color:var(--t2); }
 
         /* ════════ 榜單彈窗 ════════ */
-        .dt-modal-overlay { display:none; position:fixed; inset:0; background:rgba(10,8,20,0.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:999; justify-content:center; align-items:center; padding:20px; }
+        .dt-modal-overlay { display:none; position:fixed; inset:0; background:rgba(6,9,22,0.6); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:999; justify-content:center; align-items:center; padding:20px; }
         .dt-modal-overlay.show { display:flex; }
-        .dt-modal { background:#241d3a; border:1.5px solid var(--border); border-radius:28px; width:100%; max-width:360px; max-height:80vh; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 30px 70px rgba(0,0,0,0.55); animation:modal-in 0.35s cubic-bezier(0.22,1,0.36,1) both; }
+        .dt-modal { background:#151c3e; border:1.5px solid var(--border); border-radius:28px; width:100%; max-width:360px; max-height:80vh; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 30px 70px rgba(0,0,0,0.55); animation:modal-in 0.35s cubic-bezier(0.22,1,0.36,1) both; }
         @keyframes modal-in { from{opacity:0;transform:scale(0.92) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);} }
         .dt-modal-header { display:flex; justify-content:space-between; align-items:center; padding:20px 22px 16px; border-bottom:1.5px dashed rgba(246,217,138,0.22); flex-shrink:0; }
         .dt-modal-title { font-family:'Baloo 2','Noto Sans TC',sans-serif; font-size:1rem; font-weight:800; color:var(--brand-gold); letter-spacing:1px; }
@@ -600,6 +620,7 @@
         <div id="resBoard" class="result-panel">
             <div class="res-accent-bar"></div>
             <div class="res-header">
+                <div class="res-crest"><i></i><span id="resCrest">目標</span><i></i></div>
                 <div class="res-head-flex">
                     <div class="progress-wrap">
                         <div class="progress-ring">
@@ -646,7 +667,7 @@
             <b>不建議續等</b>
             掉下再升比原階續等划算<br>
             單數月 10-25 號綁定最優<br>
-            例：神王續等為 2,000萬的60%（即 1,200萬）<br>
+            例：神王續等為 <span style="white-space:nowrap">2,000萬</span>的60%<span style="white-space:nowrap">（即 1,200萬）</span><br>
             掉到至尊再升上神王只需 1,000萬<br>
             所有爵位全部適用<br>
         </div>
@@ -662,7 +683,7 @@
     <!-- 玩．龍虎鬥 -->
     <div class="game-wrapper">
         <button class="game-toggle dt-toggle" id="dtToggle" onclick="toggleDT()">
-            <img class="dt-toggle-img" src="https://boyfriendishere.github.io/GN000/dragon-tiger-banner.png" alt="龍虎鬥">
+            <img class="dt-toggle-img" src="dragon-tiger-icon.webp" width="56" height="56" alt="龍虎鬥">
             <div class="toggle-text">
                 <div class="dt-toggle-title">玩．龍虎鬥</div>
                 <div class="toggle-sub">純屬娛樂·好玩就好</div>
@@ -697,7 +718,7 @@
             <div class="g-noble-hint" id="dtNobleHint"></div>
             <div class="g-broke" id="dtBroke">🥲 罐頭全空！平台感謝你的贊助<br><button class="g-btn-revive" onclick="dtRevive()">東山再起 +10,000 🪐</button></div>
             <!-- 開牌結果 -->
-            <div style="display:none;background:rgba(156,93,240,0.07);border:1.5px solid rgba(156,93,240,0.2);border-radius:18px;padding:16px;margin-bottom:14px;text-align:center;" id="dtResultPanel">
+            <div style="display:none;background:rgba(255,255,255,0.04);border:1.5px solid rgba(246,217,138,0.22);border-radius:18px;padding:16px;margin-bottom:14px;text-align:center;" id="dtResultPanel">
                 <div style="display:flex;justify-content:center;align-items:center;gap:20px;margin-bottom:10px;">
                     <div class="card-persp" style="text-align:center;">
                         <div style="font-size:0.65rem;color:var(--t2);letter-spacing:1px;margin-bottom:6px;">🐲 龍</div>
@@ -755,7 +776,7 @@
             <div class="g-status" id="dtStatus">先選籌碼，再下注</div>
             <div class="g-action-row">
                 <button class="g-btn-lb" onclick="openLb('dt')">今日榜單</button>
-                <button class="g-btn-deal" id="dtBtnDeal" onclick="dtDeal()" style="background:linear-gradient(135deg,var(--dragon),#a83232);box-shadow:0 8px 25px rgba(232,85,85,0.3);">開牌</button>
+                <button class="g-btn-deal" id="dtBtnDeal" onclick="dtDeal()" style="background:var(--act);box-shadow:0 8px 25px rgba(240,120,171,0.32);">開牌</button>
                 <button class="g-btn-restart" onclick="dtRestart()">重新開始</button>
             </div>
             <div class="g-sep"></div>
@@ -773,7 +794,7 @@
     <!-- 玩．射龍門 -->
     <div class="game-wrapper">
         <button class="game-toggle slm-toggle" id="slmToggle" onclick="toggleSLM()">
-            <img class="dt-toggle-img" src="https://boyfriendishere.github.io/GN000/shot-dragon-banner.png" alt="射龍門">
+            <img class="dt-toggle-img" src="shot-dragon-icon.webp" width="56" height="56" alt="射龍門">
             <div class="toggle-text">
                 <div class="slm-toggle-title">玩．射龍門</div>
                 <div class="toggle-sub">純屬娛樂，好玩就好</div>
@@ -816,7 +837,7 @@
                 <div style="font-size:1.6rem;color:var(--t3);padding:0 2px;">🚪</div>
                 <div class="slm-card-wrap">
                     <div class="slm-card-label">第三張</div>
-                    <div class="playing-card" id="slmC3card" style="background:linear-gradient(135deg,#3b2d5e,#584291);border:2px solid rgba(156,93,240,0.45);">
+                    <div class="playing-card" id="slmC3card" style="background:linear-gradient(135deg,#1b2452,#2d3a74);border:2px solid rgba(246,217,138,0.45);">
                         <div class="c-rank" id="slmC3rank" style="color:rgba(255,255,255,0.3);font-size:1.8rem;">?</div>
                         <div class="c-suit" id="slmC3suit"></div>
                     </div>
@@ -828,6 +849,7 @@
                 </div>
             </div>
             <div class="slm-width-hint" id="slmWidthHint">等待開局...</div>
+            <div class="slm-rule-note"><span class="tag-new">規則更新</span>每局一副新牌，抽過不放回</div>
             <!-- 結果 -->
             <div class="slm-result" id="slmResult">
                 <div class="slm-result-text" id="slmResultText"></div>
@@ -859,7 +881,7 @@
             </div>
             <div class="g-timer">
                 <div class="g-timer-top"><div class="g-timer-label">下注倒數</div><div class="g-timer-num" id="slmTimerNum">15</div></div>
-                <div class="g-timer-bg"><div class="g-timer-bar" id="slmTimerBar" style="width:100%;background:linear-gradient(90deg,#7c3aed,#a855f7)"></div></div>
+                <div class="g-timer-bg"><div class="g-timer-bar" id="slmTimerBar" style="width:100%;background:linear-gradient(90deg,var(--brand-pink),var(--gold-2))"></div></div>
             </div>
             <div class="g-chip-row">
                 <button class="g-chip c10"  onclick="slmSelectChip(10,  this)">10</button>
@@ -876,7 +898,7 @@
             <div class="g-status" id="slmStatus">先選籌碼，再下注</div>
             <div class="g-action-row">
                 <button class="g-btn-lb" onclick="openLb('slm')">今日榜單</button>
-                <button class="g-btn-deal" id="slmBtnDeal" onclick="slmDeal()" style="background:linear-gradient(135deg,#7c3aed,#a855f7);box-shadow:0 8px 25px rgba(124,58,237,0.35);">開牌</button>
+                <button class="g-btn-deal" id="slmBtnDeal" onclick="slmDeal()" style="background:var(--act);box-shadow:0 8px 25px rgba(240,120,171,0.32);">開牌</button>
                 <button class="g-btn-restart" onclick="slmRestart()">重新開始</button>
             </div>
             <div class="g-sep"></div>
@@ -967,8 +989,8 @@
         }
         setRankColors(r.code,'current');doCalc();
     }
-    function updateTargetColor(){const sel=document.getElementById('targetRank');const code=parseInt(sel.options[sel.selectedIndex].getAttribute('data-rank'));setRankColors(code,'target');const c=rankGradients[code]||rankGradients[7];const rb=document.getElementById('resBoard');rb.style.borderColor=c[1]+'55';rb.style.boxShadow=`0 20px 50px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.06) inset, 0 0 25px ${c[1]}1a`;}
-    function adjustMoneyFontSize(text){const el=document.getElementById('outCash'),len=text.length;if(len<=7)el.style.fontSize='3rem';else if(len<=9)el.style.fontSize='2.4rem';else if(len<=11)el.style.fontSize='1.9rem';else el.style.fontSize='1.5rem';}
+    function updateTargetColor(){const sel=document.getElementById('targetRank');const code=parseInt(sel.options[sel.selectedIndex].getAttribute('data-rank'));setRankColors(code,'target');const c=rankGradients[code]||rankGradients[7];const rb=document.getElementById('resBoard');rb.style.boxShadow=`0 18px 44px rgba(0,0,0,0.38), 0 1px 0 rgba(255,255,255,0.08) inset, 0 0 32px ${c[1]}2e`;const cr=document.getElementById('resCrest');if(cr)cr.textContent='👑 '+sel.options[sel.selectedIndex].text;}
+    function adjustMoneyFontSize(text){const el=document.getElementById('outCash'),card=document.querySelector('.card');const avail=(card?card.clientWidth:340)-96;el.style.fontSize=Math.max(22,Math.min(56,Math.floor(avail/(text.length*0.62))))+'px';}
     let cashAnim=null;
     function animateMoney(target){
         const el=document.getElementById('outCash');
@@ -1039,8 +1061,9 @@
         document.getElementById('ringPct').textContent=Math.floor(prog*100)+'%';
         let giftHTML;
         if(diff===0) giftHTML=`<span style="color:var(--brand-gold)">已達目標爵位！🎉</span>`;
-        else if(remainingCan===0) giftHTML=`建議補齊：<br><span class="gift-tag">${count9999}</span> 顆 9999 罐頭`;
-        else giftHTML=`建議補齊：<br><span class="gift-tag">${count9999}</span> 顆 9999 罐頭 ＋ 還差 <span class="gift-tag">${remainingCan.toLocaleString()}</span> 罐頭`;
+        else if(remainingCan===0) giftHTML=`建議補齊：<br><span class="nw"><span class="gift-tag">${count9999}</span> 顆 9999 罐頭</span>`;
+        else if(count9999===0) giftHTML=`建議補齊：<br><span class="nw">還差 <span class="gift-tag">${remainingCan.toLocaleString()}</span> 罐頭</span>`;
+        else giftHTML=`建議補齊：<br><span class="nw"><span class="gift-tag">${count9999}</span> 顆 9999 罐頭</span> ＋ <span class="nw">還差 <span class="gift-tag">${remainingCan.toLocaleString()}</span> 罐頭</span>`;
         document.getElementById('outGiftText').innerHTML=giftHTML;
         updateTargetColor();
         document.getElementById('resBoard').style.display='block';
@@ -1060,7 +1083,7 @@
         const today=new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit'});
         document.getElementById('dtDate').textContent=today;
         document.getElementById('slmDate').textContent=today;
-        dtNo=dtGenNo(); dtUpdateNo(); dtRenderHistory(); dtGenCpu(); dtUpdateChips();
+        dtNo=dtGenNo(); dtUpdateNo(); dtRenderHistory(); slmRenderHistory(); dtGenCpu(); dtUpdateChips();
         document.getElementById('dtChipsInput').addEventListener('change',dtApplyChips);
         document.getElementById('slmChipsInput').addEventListener('change',slmApplyChips);
         doCalc();
@@ -1111,12 +1134,15 @@
     /* ══ 共用榜單 ══ */
     const LB_KEY=(game)=>`gn_${game}_lb_${new Date().toLocaleDateString('zh-TW')}`;
     const MAX_LB=30;
+    let gnSidSeq=0; const newSid=g=>g+Date.now()+'-'+(++gnSidSeq); // 每局榜單識別，連按也不會重複
     function getLb(game){try{return JSON.parse(localStorage.getItem(LB_KEY(game)))||[];}catch(e){return[];}}
     function saveLb(game,lb){try{localStorage.setItem(LB_KEY(game),JSON.stringify(lb));}catch(e){}}
-    function uploadScore(game,name,session,wins,betRounds){
+    function uploadScore(game,name,session,wins,betRounds,sid){
         const rate=betRounds>0?Math.round(wins/betRounds*100):0;
         const lb=getLb(game);
-        lb.push({name,session,rate,time:Date.now()});
+        const entry={name,session,rate,time:Date.now(),sid};
+        const i=sid?lb.findIndex(e=>e.sid===sid):-1; // 同一局重複上傳只更新原本那筆
+        if(i>=0)lb[i]=entry;else lb.push(entry);
         lb.sort((a,b)=>b.session-a.session);
         saveLb(game,lb.slice(0,MAX_LB));
     }
@@ -1151,15 +1177,16 @@
     let dtLastBets={dragon:0,tie:0,tiger:0};
     let dtTimer=15,dtTimerInt=null,dtDealing=false;
     let dtHistory=[],dtWins=0,dtBetRounds=0,dtNo=0,dtOpen=false;
+    let dtNextT=null,dtSid=newSid('dt'); // dtNextT：開牌後換下一局的計時；dtSid：本局榜單識別
 
     function dtGenNo(){return 3271831+Math.floor(Math.random()*500);}
     function toggleDT(){
         dtOpen=!dtOpen;
         const content=document.getElementById('dtContent'),toggle=document.getElementById('dtToggle'),arrow=document.getElementById('dtArrow');
-        if(dtOpen){content.style.display='block';toggle.classList.add('opened');arrow.classList.add('open');if(!dtTimerInt)dtStartTimer();}
+        if(dtOpen){content.style.display='block';toggle.classList.add('opened');arrow.classList.add('open');if(!dtTimerInt&&!dtDealing)dtStartTimer();}
         else{content.style.display='none';toggle.classList.remove('opened');arrow.classList.remove('open');clearInterval(dtTimerInt);dtTimerInt=null;}
     }
-    function dtApplyChips(){const raw=document.getElementById('dtChipsInput').value.replace(/,/g,'');let val=Math.min(100000000,Math.max(10,parseInt(raw)||100000));dtChips=val;dtStartChips=val;dtSession=0;document.getElementById('dtChipsInput').value=val.toLocaleString();dtUpdateChips();}
+    function dtApplyChips(){const raw=document.getElementById('dtChipsInput').value.replace(/,/g,'');let val=Math.min(100000000,Math.max(10,parseInt(raw)||100000));dtChips=val;dtStartChips=val;dtSession=0;dtSid=newSid('dt');document.getElementById('dtChipsInput').value=val.toLocaleString();dtUpdateChips();}
     function dtUpdateNo(){document.getElementById('dtNo').textContent='NO.'+dtNo;}
     function dtUpdateChips(){
         document.getElementById('dtChipsNum').textContent=dtChips.toLocaleString();
@@ -1245,12 +1272,12 @@
         dtRenderHistory();dtUpdateWinRate();dtUpdateChips();
         dtLastBets={dragon:dtMyBets.dragon,tie:dtMyBets.tie,tiger:dtMyBets.tiger};
         dtMyBets={dragon:0,tie:0,tiger:0};dtUpdateBets();dtNo++;dtUpdateNo();
-        setTimeout(()=>{dtDealing=false;document.getElementById('dtBtnDeal').disabled=false;document.getElementById('dtStatus').textContent='先選籌碼，再下注';dtGenCpu();dtStartTimer();},2800);
+        dtNextT=setTimeout(()=>{dtNextT=null;dtDealing=false;document.getElementById('dtBtnDeal').disabled=false;document.getElementById('dtStatus').textContent='先選籌碼，再下注';dtGenCpu();if(dtOpen)dtStartTimer();},2800);
     }
     function dtRenderHistory(){const grid=document.getElementById('dtHistory');grid.innerHTML='';for(let i=0;i<20;i++){const dot=document.createElement('div');if(i<dtHistory.length){const h=dtHistory[i];dot.className='g-dot '+(h==='dragon'?'d':h==='tiger'?'t':'e');dot.textContent=h==='dragon'?'龍':h==='tiger'?'虎':'平';}else{dot.className='g-dot x';}grid.appendChild(dot);}}
     function dtUpdateWinRate(){const el=document.getElementById('dtWrNum'),adv=document.getElementById('dtWrAdvice');if(dtBetRounds===0){el.textContent='—';return;}const rate=Math.round(dtWins/dtBetRounds*100);el.textContent=rate+'%';if(rate>=70){el.style.color='var(--brand-gold)';adv.textContent=`手氣超旺！贏了 ${dtWins} 局 🔥`;}else if(rate>=50){el.style.color='#10b981';adv.textContent='不錯，繼續 💪';}else if(rate>=30){el.style.color='var(--brand-pink)';adv.textContent='普普，小賭怡情 😅';}else{el.style.color='var(--dragon)';adv.textContent=`手氣極差 ${rate}%，今天先算了 🙃`;}}
-    function dtUploadScore(){let name=document.getElementById('dtName').value.trim()||'User';uploadScore('dt',name,dtSession,dtWins,dtBetRounds);openLb('dt');}
-    function dtRestart(){clearInterval(dtTimerInt);dtTimerInt=null;dtDealing=false;const raw=document.getElementById('dtChipsInput').value.replace(/,/g,'');dtChips=Math.min(100000000,Math.max(10,parseInt(raw)||100000));dtStartChips=dtChips;dtSession=0;dtMyBets={dragon:0,tie:0,tiger:0};dtLastBets={dragon:0,tie:0,tiger:0};dtWins=0;dtBetRounds=0;dtHistory=[];dtSelectedChip=null;dtSelectedChipEl=null;dtNo=dtGenNo();document.querySelectorAll('#dtContent .g-chip').forEach(c=>c.classList.remove('chip-selected'));document.getElementById('dtResultPanel').style.display='none';document.getElementById('dtWrNum').textContent='—';document.getElementById('dtWrAdvice').textContent='尚未開始，手氣未知 🎲';dtUpdateChips();dtUpdateBets();dtRenderHistory();dtGenCpu();dtUpdateNo();document.getElementById('dtStatus').textContent='先選籌碼，再下注';dtStartTimer();}
+    function dtUploadScore(){let name=document.getElementById('dtName').value.trim()||'User';uploadScore('dt',name,dtSession,dtWins,dtBetRounds,dtSid);openLb('dt');}
+    function dtRestart(){clearInterval(dtTimerInt);dtTimerInt=null;clearTimeout(dtNextT);dtNextT=null;dtDealing=false;document.getElementById('dtBtnDeal').disabled=false;dtSid=newSid('dt');const raw=document.getElementById('dtChipsInput').value.replace(/,/g,'');dtChips=Math.min(100000000,Math.max(10,parseInt(raw)||100000));dtStartChips=dtChips;dtSession=0;dtMyBets={dragon:0,tie:0,tiger:0};dtLastBets={dragon:0,tie:0,tiger:0};dtWins=0;dtBetRounds=0;dtHistory=[];dtSelectedChip=null;dtSelectedChipEl=null;dtNo=dtGenNo();document.querySelectorAll('#dtContent .g-chip').forEach(c=>c.classList.remove('chip-selected'));document.getElementById('dtResultPanel').style.display='none';document.getElementById('dtWrNum').textContent='—';document.getElementById('dtWrAdvice').textContent='尚未開始，手氣未知 🎲';dtUpdateChips();dtUpdateBets();dtRenderHistory();dtGenCpu();dtUpdateNo();document.getElementById('dtStatus').textContent='先選籌碼，再下注';dtStartTimer();}
 
     /* ══════════════════════════════
        射龍門
@@ -1274,9 +1301,12 @@
     let slmTimer=15,slmTimerInt=null,slmDealing=false;
     let slmHistory=[],slmWins=0,slmBetRounds=0,slmNo=0,slmOpen=false;
     let slmCard1=null,slmCard2=null,slmWidth=null;
+    let slmNextT=null,slmSid=newSid('slm'),slmDeck=[];
 
     function slmGenNo(){return 5830012+Math.floor(Math.random()*800);}
     function slmDrawCard(){return{suit:SLM_SUITS[Math.floor(Math.random()*4)],rank:SLM_RANKS[Math.floor(Math.random()*13)]};}
+    // 每局洗一副新的 52 張，三張牌從同一副抽、不放回（賠率表依此設計）
+    function slmShuffleDeck(){const d=[];for(const s of SLM_SUITS)for(const r of SLM_RANKS)d.push({suit:s,rank:r});for(let i=d.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]];}return d;}
 
     function toggleSLM(){
         slmOpen=!slmOpen;
@@ -1284,11 +1314,11 @@
         if(slmOpen){
             content.style.display='block';toggle.classList.add('opened');arrow.classList.add('open');
             if(slmNo===0){slmNo=slmGenNo();slmUpdateNo();slmApplyChips();slmNewRound();}
-            else if(!slmTimerInt){slmNewRound();}
+            else if(!slmTimerInt&&!slmDealing&&!slmNextT){slmStartTimer();}
         }else{content.style.display='none';toggle.classList.remove('opened');arrow.classList.remove('open');clearInterval(slmTimerInt);slmTimerInt=null;}
     }
 
-    function slmApplyChips(){const raw=document.getElementById('slmChipsInput').value.replace(/,/g,'');let val=Math.min(100000000,Math.max(10,parseInt(raw)||100000));slmChips=val;slmStartChips=val;slmSession=0;document.getElementById('slmChipsInput').value=val.toLocaleString();slmUpdateChips();}
+    function slmApplyChips(){const raw=document.getElementById('slmChipsInput').value.replace(/,/g,'');let val=Math.min(100000000,Math.max(10,parseInt(raw)||100000));slmChips=val;slmStartChips=val;slmSession=0;slmSid=newSid('slm');document.getElementById('slmChipsInput').value=val.toLocaleString();slmUpdateChips();}
     function slmUpdateNo(){document.getElementById('slmNo').textContent='NO.'+slmNo;}
     function slmUpdateChips(){
         document.getElementById('slmChipsNum').textContent=slmChips.toLocaleString();
@@ -1299,9 +1329,11 @@
     }
 
     function slmNewRound(){
-        clearInterval(slmTimerInt);slmDealing=false;
+        clearInterval(slmTimerInt);slmTimerInt=null;slmDealing=false;
+        const pend=slmBets.hit+slmBets.miss+slmBets.pole;
+        if(pend>0){slmChips+=pend;slmUpdateChips();} // 換局時未開牌的注碼一律退回
         slmBets={hit:0,miss:0,pole:0};
-        slmCard1=slmDrawCard();slmCard2=slmDrawCard();
+        slmDeck=slmShuffleDeck();slmCard1=slmDeck.pop();slmCard2=slmDeck.pop();
         if(SLM_VAL[slmCard1.rank]>SLM_VAL[slmCard2.rank])[slmCard1,slmCard2]=[slmCard2,slmCard1];
         const v1=SLM_VAL[slmCard1.rank],v2=SLM_VAL[slmCard2.rank];
         slmWidth=v1===v2?-1:v2-v1-1;
@@ -1309,7 +1341,7 @@
         document.getElementById('slmResult').style.display='none';
         document.getElementById('slmStatus').textContent='先選籌碼，再下注';
         document.getElementById('slmBtnDeal').disabled=false;
-        slmGenCpu();slmStartTimer();
+        slmGenCpu();if(slmOpen)slmStartTimer();
     }
 
     function slmRenderOpenCards(){
@@ -1322,8 +1354,8 @@
         document.getElementById('slmC2suit').textContent=c2.suit;document.getElementById('slmC2suit').className='c-suit '+(r2?'red':'black');
         document.getElementById('slmC2card').style.background='';document.getElementById('slmC2card').style.border='';
         // 第三張背面
-        document.getElementById('slmC3card').style.background='linear-gradient(135deg,#3b2d5e,#584291)';
-        document.getElementById('slmC3card').style.border='2px solid rgba(156,93,240,0.45)';
+        document.getElementById('slmC3card').style.background='linear-gradient(135deg,#1b2452,#2d3a74)';
+        document.getElementById('slmC3card').style.border='2px solid rgba(246,217,138,0.45)';
         document.getElementById('slmC3rank').textContent='?';document.getElementById('slmC3rank').style.color='rgba(255,255,255,0.3)';
         document.getElementById('slmC3suit').textContent='';
         const w=slmWidth;
@@ -1408,11 +1440,11 @@
     }
 
     function slmStartTimer(){clearInterval(slmTimerInt);slmTimer=15;slmUpdateTimerUI();slmTimerInt=setInterval(()=>{slmTimer--;slmUpdateTimerUI();if(slmTimer<=0){clearInterval(slmTimerInt);slmTimerInt=null;if(!slmDealing)slmDeal();}},1000);}
-    function slmUpdateTimerUI(){const el=document.getElementById('slmTimerNum');el.textContent=slmTimer;el.classList.toggle('urgent',slmTimer<=5);document.getElementById('slmTimerBar').style.width=(slmTimer/15*100)+'%';const bar=document.getElementById('slmTimerBar');if(slmTimer<=3)bar.style.background='var(--dragon)';else if(slmTimer<=7)bar.style.background='linear-gradient(90deg,var(--dragon),#a855f7)';else bar.style.background='linear-gradient(90deg,#7c3aed,#a855f7)';}
+    function slmUpdateTimerUI(){const el=document.getElementById('slmTimerNum');el.textContent=slmTimer;el.classList.toggle('urgent',slmTimer<=5);document.getElementById('slmTimerBar').style.width=(slmTimer/15*100)+'%';const bar=document.getElementById('slmTimerBar');if(slmTimer<=3)bar.style.background='var(--dragon)';else if(slmTimer<=7)bar.style.background='linear-gradient(90deg,var(--dragon),var(--brand-gold))';else bar.style.background='linear-gradient(90deg,var(--brand-pink),var(--brand-gold))';}
 
     function slmDeal(){
         if(slmDealing)return;clearInterval(slmTimerInt);slmTimerInt=null;slmDealing=true;document.getElementById('slmBtnDeal').disabled=true;
-        const card3=slmDrawCard(),v3=SLM_VAL[card3.rank],v1=SLM_VAL[slmCard1.rank],v2=SLM_VAL[slmCard2.rank];
+        const card3=slmDeck.length?slmDeck.pop():slmDrawCard(),v3=SLM_VAL[card3.rank],v1=SLM_VAL[slmCard1.rank],v2=SLM_VAL[slmCard2.rank];
         let outcome;
         if(slmWidth===-1){outcome=v3===v1?'pole':'miss';}
         else if(v3===v1||v3===v2){outcome='pole';}
@@ -1449,13 +1481,13 @@
         slmHistory.unshift(outcome);if(slmHistory.length>20)slmHistory.pop();
         slmRenderHistory();slmUpdateWinRate();slmUpdateChips();
         slmNo++;slmUpdateNo();
-        setTimeout(()=>slmNewRound(),3000);
+        slmNextT=setTimeout(()=>{slmNextT=null;slmNewRound();},3000);
     }
 
     function slmRenderHistory(){const grid=document.getElementById('slmHistory');grid.innerHTML='';for(let i=0;i<20;i++){const dot=document.createElement('div');if(i<slmHistory.length){const h=slmHistory[i];dot.className='g-dot '+(h==='hit'?'slm-h':h==='miss'?'slm-m':'slm-p');dot.textContent=h==='hit'?'中':h==='miss'?'未':'柱';}else{dot.className='g-dot x';}grid.appendChild(dot);}}
     function slmUpdateWinRate(){const el=document.getElementById('slmWrNum'),adv=document.getElementById('slmWrAdvice');if(slmBetRounds===0){el.textContent='—';return;}const rate=Math.round(slmWins/slmBetRounds*100);el.textContent=rate+'%';if(rate>=70){el.style.color='var(--brand-gold)';adv.textContent='手氣超旺 🔥';}else if(rate>=50){el.style.color='#10b981';adv.textContent='不錯，繼續 💪';}else if(rate>=30){el.style.color='var(--brand-pink)';adv.textContent='普普，小賭怡情 😅';}else{el.style.color='var(--dragon)';adv.textContent=`今天先算了吧 🙃`;}}
-    function slmUploadScore(){let name=document.getElementById('slmName').value.trim()||'User';uploadScore('slm',name,slmSession,slmWins,slmBetRounds);openLb('slm');}
-    function slmRestart(){clearInterval(slmTimerInt);slmTimerInt=null;slmDealing=false;const raw=document.getElementById('slmChipsInput').value.replace(/,/g,'');slmChips=Math.min(100000000,Math.max(10,parseInt(raw)||100000));slmStartChips=slmChips;slmSession=0;slmBets={hit:0,miss:0,pole:0};slmLastBets={hit:0,miss:0,pole:0};slmWins=0;slmBetRounds=0;slmHistory=[];slmSelectedChip=null;slmSelectedChipEl=null;slmNo=slmGenNo();document.querySelectorAll('#slmContent .g-chip').forEach(c=>c.classList.remove('chip-selected'));document.getElementById('slmWrNum').textContent='—';document.getElementById('slmWrAdvice').textContent='尚未開始，手氣未知 🎲';slmUpdateChips();slmUpdateBets();slmRenderHistory();slmUpdateNo();slmNewRound();}
+    function slmUploadScore(){let name=document.getElementById('slmName').value.trim()||'User';uploadScore('slm',name,slmSession,slmWins,slmBetRounds,slmSid);openLb('slm');}
+    function slmRestart(){clearInterval(slmTimerInt);slmTimerInt=null;clearTimeout(slmNextT);slmNextT=null;slmDealing=false;slmSid=newSid('slm');const raw=document.getElementById('slmChipsInput').value.replace(/,/g,'');slmChips=Math.min(100000000,Math.max(10,parseInt(raw)||100000));slmStartChips=slmChips;slmSession=0;slmBets={hit:0,miss:0,pole:0};slmLastBets={hit:0,miss:0,pole:0};slmWins=0;slmBetRounds=0;slmHistory=[];slmSelectedChip=null;slmSelectedChipEl=null;slmNo=slmGenNo();document.querySelectorAll('#slmContent .g-chip').forEach(c=>c.classList.remove('chip-selected'));document.getElementById('slmWrNum').textContent='—';document.getElementById('slmWrAdvice').textContent='尚未開始，手氣未知 🎲';slmUpdateChips();slmUpdateBets();slmRenderHistory();slmUpdateNo();slmNewRound();}
     </script>
 
     <!-- ✦ 純視覺特效層（不影響任何計算/遊戲邏輯） ✦ -->

@@ -16,6 +16,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://boyfriendishere.github.io/GN000/GN-OG-banner.jpg">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👑%3C/text%3E%3C/svg%3E">
+    <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js" onload="emailjs.init('EzhO0x-IABJW4a3Om')"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-TSZ9L031TC"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -25,7 +26,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
     <style>
         :root {
             --brand-pink: #f078ab;
@@ -141,7 +142,7 @@
         }
 
         label {
-            font-family: 'Baloo 2', 'Noto Sans TC', sans-serif; color: var(--t2); font-size: 0.72rem; font-weight: 700;
+            font-family: system-ui, 'Noto Sans TC', sans-serif; color: var(--t2); font-size: 0.72rem; font-weight: 700;
             margin-bottom: 10px; display: block; letter-spacing: 1px;
         }
 
@@ -150,7 +151,7 @@
         input[type="number"], select {
             width: 100%; padding: 16px 20px; border-radius: 18px;
             border: 1.5px solid rgba(246,217,138,0.24); background: rgba(255,255,255,0.06);
-            color: var(--t1); font-family: 'Baloo 2', 'Noto Sans TC', sans-serif; font-size: 1.25rem; font-weight: 600;
+            color: var(--t1); font-family: system-ui, 'Noto Sans TC', sans-serif; font-size: 1.25rem; font-weight: 600;
             box-sizing: border-box; outline: none; transition: all 0.3s;
             -webkit-appearance: none;
             box-shadow: 0 3px 10px rgba(0,0,0,0.25) inset;
@@ -166,7 +167,7 @@
         .current-rank-tag {
             display: inline-block; margin-top: 14px; padding: 8px 22px;
             background: linear-gradient(135deg, var(--current-rank-start), var(--current-rank-end));
-            border-radius: 50px; font-family: 'Baloo 2', 'Noto Sans TC', sans-serif; font-size: 0.85rem;
+            border-radius: 50px; font-family: system-ui, 'Noto Sans TC', sans-serif; font-size: 0.85rem;
             color: white; font-weight: 800; transition: all 0.6s ease;
             box-shadow: 0 6px 16px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.35) inset;
         }
@@ -177,7 +178,7 @@
 
         .btn-small {
             background: rgba(255,255,255,0.05); color: var(--t2); border: 1.5px solid rgba(246,217,138,0.2);
-            padding: 14px 0; border-radius: 16px; font-family: 'Baloo 2', 'Noto Sans TC', sans-serif; font-size: 0.85rem;
+            padding: 14px 0; border-radius: 16px; font-family: system-ui, 'Noto Sans TC', sans-serif; font-size: 0.85rem;
             font-weight: 700; cursor: pointer; transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
         }
         .btn-small:hover { border-color: var(--brand-pink); color: var(--brand-pink); transform: translateY(-2px); }
@@ -191,7 +192,7 @@
         .target-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 4px; }
         .btn-target {
             background: rgba(255,255,255,0.05); color: var(--t2); border: 1.5px solid rgba(246,217,138,0.2);
-            padding: 14px 0; border-radius: 16px; font-family: 'Baloo 2','Noto Sans TC',sans-serif; font-size: 0.85rem;
+            padding: 14px 0; border-radius: 16px; font-family: system-ui,'Noto Sans TC',sans-serif; font-size: 0.85rem;
             font-weight: 800; letter-spacing: 1px; cursor: pointer; transition: all 0.25s cubic-bezier(0.34,1.56,0.64,1);
         }
         .btn-target:hover { border-color: var(--target-rank-end); color: var(--t1); transform: translateY(-2px); }
@@ -249,12 +250,12 @@
         }
         .ring-text {
             position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-            font-family: 'Baloo 2', sans-serif; font-size: 0.8rem; font-weight: 800; color: var(--t1);
+            font-family: system-ui, sans-serif; font-size: 0.8rem; font-weight: 800; color: var(--t1);
             font-variant-numeric: tabular-nums;
         }
-        .res-label { font-family: 'Baloo 2','Noto Sans TC', sans-serif; font-size: 0.72rem; color: var(--t2); letter-spacing: 3px; margin-bottom: 10px; font-weight: 700; }
+        .res-label { font-family: system-ui,'Noto Sans TC', sans-serif; font-size: 0.72rem; color: var(--t2); letter-spacing: 3px; margin-bottom: 10px; font-weight: 700; }
         .res-money {
-            font-family: 'Baloo 2', 'Noto Sans TC', sans-serif; font-weight: 800;
+            font-family: system-ui, 'Noto Sans TC', sans-serif; font-weight: 800;
             font-variant-numeric: tabular-nums;
             background: linear-gradient(110deg, var(--gold-2), var(--gold-1) 50%, var(--gold-2));
             background-size: 220% auto;
@@ -265,10 +266,10 @@
         @keyframes money-shimmer { to { background-position: 220% center; } }
         .details { padding: 20px 24px 18px; }
         .row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(246,217,138,0.12); font-size: 0.88rem; color: var(--t2); }
-        .val-white { color: var(--t1); font-weight: 700; font-family: 'Baloo 2','Noto Sans TC', sans-serif; }
+        .val-white { color: var(--t1); font-weight: 700; font-family: system-ui,'Noto Sans TC', sans-serif; }
         .gift-row { border: none; padding-top: 18px; flex-direction: column; align-items: center; gap: 10px; }
         .gift-display { color: var(--t1); font-weight: 600; text-align: center; line-height: 2; font-size: 0.95rem; }
-        .gift-tag { font-family: 'Baloo 2','Noto Sans TC', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--brand-gold); }
+        .gift-tag { font-family: system-ui,'Noto Sans TC', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--brand-gold); }
         .gift-hint { font-size: 0.72rem; color: var(--t3); text-align: center; letter-spacing: 0.3px; line-height: 1.6; }
 
         .strategy-box {
@@ -295,7 +296,7 @@
         }
         .card-persp, .slm-card-wrap { perspective: 600px; }
         .playing-card.flip-out { transform: rotateY(90deg); }
-        .c-rank { font-family: 'Baloo 2', sans-serif; font-size: 1.35rem; font-weight: 800; line-height: 1; }
+        .c-rank { font-family: system-ui, sans-serif; font-size: 1.35rem; font-weight: 800; line-height: 1; }
         .c-suit { font-size: 0.95rem; line-height: 1; margin-top: 2px; }
         .red { color: #dc2626; } .black { color: #2a2a33; }
 
@@ -327,43 +328,43 @@
         /* 龍虎鬥 accent */
         .dt-toggle::before { content:''; position:absolute; top:0;left:10%;right:10%;height:2px; background:linear-gradient(90deg,transparent,var(--dragon-border),transparent); }
         .dt-toggle-img { width:56px;height:56px;border-radius:16px;object-fit:cover;border:2px solid rgba(255,255,255,0.25);flex-shrink:0; box-shadow:0 6px 14px rgba(0,0,0,0.35); }
-        .dt-toggle-title { font-family:'Baloo 2','Noto Sans TC',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:2px; color:var(--gold-1); }
+        .dt-toggle-title { font-family:system-ui,'Noto Sans TC',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:2px; color:var(--gold-1); }
 
         /* 射龍門 accent */
         .slm-toggle::before { content:''; position:absolute; top:0;left:10%;right:10%;height:2px; background:linear-gradient(90deg,transparent,var(--tie-border),transparent); }
-        .slm-toggle-title { font-family:'Baloo 2','Noto Sans TC',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:2px; color:var(--gold-1); }
+        .slm-toggle-title { font-family:system-ui,'Noto Sans TC',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:2px; color:var(--gold-1); }
 
         /* ════════ 遊戲共用內部元件 ════════ */
         .g-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
-        .g-no { font-family:'Baloo 2',sans-serif; font-size:0.85rem; font-weight:700; color:var(--brand-gold); }
+        .g-no { font-family:system-ui,sans-serif; font-size:0.85rem; font-weight:700; color:var(--brand-gold); }
         .g-date { font-size:0.72rem; color:var(--t3); letter-spacing:0.5px; }
 
         .g-setup { display:flex; gap:10px; margin-bottom:14px; }
         .g-setup-col { flex:1; }
-        .g-setup-label { font-size:0.64rem; color:var(--t3); letter-spacing:1px; margin-bottom:5px; font-family:'Baloo 2','Noto Sans TC',sans-serif; font-weight:700; }
-        .g-input { width:100%; background:rgba(255,255,255,0.06); border:1.5px solid rgba(246,217,138,0.22); border-radius:12px; padding:10px 14px; color:var(--t1); font-family:'Baloo 2','Noto Sans TC',sans-serif; font-size:0.9rem; font-weight:600; outline:none; transition:border-color 0.3s; -webkit-appearance:none; }
+        .g-setup-label { font-size:0.64rem; color:var(--t3); letter-spacing:1px; margin-bottom:5px; font-family:system-ui,'Noto Sans TC',sans-serif; font-weight:700; }
+        .g-input { width:100%; background:rgba(255,255,255,0.06); border:1.5px solid rgba(246,217,138,0.22); border-radius:12px; padding:10px 14px; color:var(--t1); font-family:system-ui,'Noto Sans TC',sans-serif; font-size:0.9rem; font-weight:600; outline:none; transition:border-color 0.3s; -webkit-appearance:none; }
         .g-input:focus { border-color:var(--brand-pink); }
 
         .g-chips-bar { display:flex; justify-content:space-between; align-items:center; padding:10px 16px; background:linear-gradient(180deg,rgba(246,217,138,0.16),rgba(246,217,138,0.06)); border:1.5px solid rgba(246,217,138,0.26); border-radius:16px; margin-bottom:14px; }
         .g-chips-left { display:flex; align-items:center; gap:7px; }
-        .g-chips-num { font-family:'Baloo 2',sans-serif; font-size:1.3rem; font-weight:800; color:var(--brand-gold); }
+        .g-chips-num { font-family:system-ui,sans-serif; font-size:1.3rem; font-weight:800; color:var(--brand-gold); }
 
         .g-noble-hint { display:none; margin-bottom:12px; padding:10px 16px; background:linear-gradient(180deg,rgba(246,217,138,0.18),rgba(246,217,138,0.07)); border:1.5px solid rgba(246,217,138,0.3); border-radius:14px; font-size:0.78rem; color:var(--t2); text-align:center; line-height:1.7; }
 
-        .g-upload-btn { background:rgba(255,255,255,0.06); border:1.5px solid rgba(246,217,138,0.4); border-radius:10px; padding:4px 10px; color:var(--brand-gold); font-family:'Baloo 2','Noto Sans TC',sans-serif; font-size:0.7rem; font-weight:700; cursor:pointer; transition:all 0.2s; }
+        .g-upload-btn { background:rgba(255,255,255,0.06); border:1.5px solid rgba(246,217,138,0.4); border-radius:10px; padding:4px 10px; color:var(--brand-gold); font-family:system-ui,'Noto Sans TC',sans-serif; font-size:0.7rem; font-weight:700; cursor:pointer; transition:all 0.2s; }
         .g-upload-btn:hover { background:var(--brand-gold); color:#151c3e; }
 
         .g-timer { margin-bottom:12px; }
         .g-timer-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; }
         .g-timer-label { font-size:0.66rem; color:var(--t3); letter-spacing:2px; }
-        .g-timer-num { font-family:'Baloo 2',sans-serif; font-size:1.3rem; font-weight:800; color:var(--brand-gold); transition:color 0.3s; }
+        .g-timer-num { font-family:system-ui,sans-serif; font-size:1.3rem; font-weight:800; color:var(--brand-gold); transition:color 0.3s; }
         .g-timer-num.urgent { color:var(--dragon); animation:blink 0.5s ease-in-out infinite alternate; }
         @keyframes blink { from{opacity:1;}to{opacity:0.45;} }
         .g-timer-bg { height:6px; background:rgba(255,255,255,0.1); border-radius:6px; overflow:hidden; }
         .g-timer-bar { height:100%; border-radius:6px; background:linear-gradient(90deg,var(--brand-pink),var(--gold-2)); transition:width 1s linear; }
 
         .g-chip-row { display:flex; gap:6px; margin-bottom:10px; }
-        .g-chip { position:relative; flex:1; padding:11px 0; border-radius:50px; border:2.5px solid transparent; font-family:'Baloo 2',sans-serif; font-size:0.78rem; font-weight:700; cursor:pointer; transition:all 0.2s cubic-bezier(0.34,1.56,0.64,1); box-shadow:0 4px 10px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.35) inset; }
+        .g-chip { position:relative; flex:1; padding:11px 0; border-radius:50px; border:2.5px solid transparent; font-family:system-ui,sans-serif; font-size:0.78rem; font-weight:700; cursor:pointer; transition:all 0.2s cubic-bezier(0.34,1.56,0.64,1); box-shadow:0 4px 10px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.35) inset; }
         .g-chip:hover { transform:translateY(-2px) scale(1.05); }
         .g-chip.chip-selected { border-color:#fff !important; transform:translateY(-4px) scale(1.08); box-shadow:0 10px 22px rgba(0,0,0,0.45); filter:brightness(1.08); }
         .c10  { background:linear-gradient(135deg,#6b7280,#9ca3af); color:#fff; }
@@ -387,7 +388,7 @@
         .g-btn-mini {
             flex: 1; padding: 9px 0; border-radius: 50px;
             border: 1.5px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.04);
-            color: var(--t2); font-family: 'Baloo 2','Noto Sans TC',sans-serif;
+            color: var(--t2); font-family: system-ui,'Noto Sans TC',sans-serif;
             font-size: 0.72rem; font-weight: 700; cursor: pointer; transition: all 0.2s;
         }
         .g-btn-mini:hover { border-color: var(--brand-gold); color: var(--brand-gold); }
@@ -406,7 +407,7 @@
         .g-btn-revive {
             margin-top: 8px; padding: 9px 22px; border-radius: 50px; border: none;
             background: linear-gradient(135deg, var(--gold-3), var(--gold-1)); color: #3a2c10;
-            font-family: 'Baloo 2','Noto Sans TC',sans-serif; font-size: 0.8rem; font-weight: 800;
+            font-family: system-ui,'Noto Sans TC',sans-serif; font-size: 0.8rem; font-weight: 800;
             cursor: pointer; box-shadow: 0 6px 16px rgba(226,180,90,0.3); transition: transform 0.2s;
         }
         .g-btn-revive:hover { transform: translateY(-2px); }
@@ -418,7 +419,7 @@
         /* 反向試算欄位 */
         .budget-cols { display: flex; gap: 10px; }
         .budget-col { flex: 1; min-width: 0; }
-        .budget-sub { font-size: 0.64rem; color: var(--t3); letter-spacing: 1px; margin-bottom: 6px; font-weight: 700; font-family: 'Baloo 2','Noto Sans TC',sans-serif; }
+        .budget-sub { font-size: 0.64rem; color: var(--t3); letter-spacing: 1px; margin-bottom: 6px; font-weight: 700; font-family: system-ui,'Noto Sans TC',sans-serif; }
 
         /* 反向試算結果 */
         .budget-result {
@@ -428,32 +429,42 @@
             font-size: 0.82rem; color: var(--t2); text-align: center; line-height: 1.9;
             animation: panel-rise 0.35s cubic-bezier(0.22,1,0.36,1) both;
         }
-        .budget-result b { color: var(--brand-gold); font-family: 'Baloo 2','Noto Sans TC',sans-serif; }
+        .budget-result b { color: var(--brand-gold); font-family: system-ui,'Noto Sans TC',sans-serif; }
 
         .g-status { text-align:center; font-size:0.78rem; color:var(--t2); margin-bottom:10px; min-height:18px; }
 
         .g-action-row { display:flex; gap:8px; margin-bottom:16px; }
-        .g-btn-lb { flex:1; padding:13px; border-radius:50px; border:1.5px solid rgba(246,217,138,0.4); background:rgba(255,255,255,0.04); color:var(--brand-gold); font-family:'Baloo 2','Noto Sans TC',sans-serif; font-size:0.82rem; font-weight:700; cursor:pointer; transition:all 0.25s; }
+        .g-btn-lb { flex:1; padding:13px; border-radius:50px; border:1.5px solid rgba(246,217,138,0.4); background:rgba(255,255,255,0.04); color:var(--brand-gold); font-family:system-ui,'Noto Sans TC',sans-serif; font-size:0.82rem; font-weight:700; cursor:pointer; transition:all 0.25s; }
         .g-btn-lb:hover { background:rgba(246,217,138,0.15); }
-        .g-btn-deal { position:relative; overflow:hidden; flex:2; padding:13px; border-radius:50px; border:none; color:#fff; font-family:'Baloo 2','Noto Sans TC',sans-serif; font-size:0.95rem; font-weight:800; cursor:pointer; letter-spacing:2px; transition:all 0.3s; }
+        .g-btn-deal { position:relative; overflow:hidden; flex:2; padding:13px; border-radius:50px; border:none; color:#fff; font-family:system-ui,'Noto Sans TC',sans-serif; font-size:0.95rem; font-weight:800; cursor:pointer; letter-spacing:2px; transition:all 0.3s; }
         .g-btn-deal::after { content:''; position:absolute; top:0; left:-120%; width:55%; height:100%; background:linear-gradient(100deg,transparent,rgba(255,255,255,0.45),transparent); transform:skewX(-18deg); transition:left 0.6s ease; }
         .g-btn-deal:hover { filter:brightness(1.06); transform:translateY(-2px); }
         .g-btn-deal:hover::after { left:140%; }
         .g-btn-deal:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
-        .g-btn-restart { flex:1; padding:13px; border-radius:50px; border:1.5px solid rgba(255,255,255,0.18); background:rgba(255,255,255,0.04); color:var(--t2); font-family:'Baloo 2','Noto Sans TC',sans-serif; font-size:0.8rem; font-weight:700; cursor:pointer; transition:all 0.25s; }
+        /* Aura Clash 開牌鈕：高度固定，特效溢出不撐版；上方留空間給待機火焰，不蓋提示字 */
+        .g-aura-deal { flex:2; height:50px; display:flex; justify-content:center; align-items:center; min-width:0; }
+        .g-aura-deal[disabled] { opacity:0.4; pointer-events:none; }
+        .g-action-row:has(.g-aura-deal) { margin-top:96px; }
+        .g-aura-toast { position:fixed; left:0; right:0; top:12vh; z-index:9999; display:flex; justify-content:center; pointer-events:none; visibility:hidden; }
+        .g-aura-toast.on { visibility:visible; } /* 元件待機時有深色底板，只在大贏時顯示 */
+        .g-aura-input { display:block; width:100%; }
+        .g-aura-meter-box { width:100%; display:flex; flex-direction:column; align-items:center; gap:4px; }
+        .g-aura-meter-box aura-meter { display:block; width:100%; margin:-72px 0 -30px; } /* 集氣條上方 140px 是特效空間，往上疊進金額區 */
+        .g-btn-lb, .g-btn-restart { min-width:0; padding-left:6px; padding-right:6px; }
+        .g-btn-restart { flex:1; padding:13px; border-radius:50px; border:1.5px solid rgba(255,255,255,0.18); background:rgba(255,255,255,0.04); color:var(--t2); font-family:system-ui,'Noto Sans TC',sans-serif; font-size:0.8rem; font-weight:700; cursor:pointer; transition:all 0.25s; }
         .g-btn-restart:hover { border-color:var(--t2); color:var(--t1); }
 
         .g-sep { height:1px; background:linear-gradient(90deg,transparent,rgba(246,217,138,0.24),transparent); margin:14px 0; }
-        .g-section-label { font-size:0.66rem; color:var(--t3); letter-spacing:2px; margin-bottom:8px; font-family:'Baloo 2','Noto Sans TC',sans-serif; font-weight:700; }
+        .g-section-label { font-size:0.66rem; color:var(--t3); letter-spacing:2px; margin-bottom:8px; font-family:system-ui,'Noto Sans TC',sans-serif; font-weight:700; }
 
         .g-history-grid { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:4px; }
-        .g-dot { width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Baloo 2',sans-serif; font-size:0.58rem; font-weight:700; }
+        .g-dot { width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:system-ui,sans-serif; font-size:0.58rem; font-weight:700; }
         .g-dot.x { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); }
 
         .g-winrate-box { background:rgba(255,255,255,0.04); border:1.5px solid rgba(246,217,138,0.2); border-radius:16px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
         .g-wr-main { text-align:center; min-width:60px; }
         .g-wr-label { font-size:0.62rem; color:var(--t3); letter-spacing:1px; margin-bottom:2px; }
-        .g-wr-num { font-family:'Baloo 2',sans-serif; font-size:1.5rem; font-weight:800; }
+        .g-wr-num { font-family:system-ui,sans-serif; font-size:1.5rem; font-weight:800; }
         .g-wr-advice { flex:1; font-size:0.76rem; color:var(--t2); line-height:1.6; text-align:right; }
 
         .g-subtitle { font-size:0.68rem; color:var(--t3); text-align:center; line-height:2; margin-top:18px; letter-spacing:0.3px; }
@@ -474,19 +485,19 @@
         .dt-zone.winner-tie    { animation:win-glow-tie    0.55s ease-in-out 5; }
         .dt-zone.winner-tiger  { animation:win-glow-tiger  0.55s ease-in-out 5; }
         .dt-zone-icon { font-size:1.3rem; margin-bottom:2px; }
-        .dt-zone-name { font-family:'Baloo 2','Noto Sans TC',sans-serif; font-size:0.9rem; font-weight:800; letter-spacing:1px; margin-bottom:1px; }
+        .dt-zone-name { font-family:system-ui,'Noto Sans TC',sans-serif; font-size:0.9rem; font-weight:800; letter-spacing:1px; margin-bottom:1px; }
         .dt-zone-dragon .dt-zone-name { color:var(--dragon); }
         .dt-zone-tie    .dt-zone-name { color:var(--tie); }
         .dt-zone-tiger  .dt-zone-name { color:var(--tiger); }
         .dt-zone-mult { font-size:0.65rem; color:var(--t3); margin-bottom:8px; }
         .dt-cpu-label { font-size:0.6rem; color:var(--t3); }
-        .dt-cpu-total { font-family:'Baloo 2',sans-serif; font-size:0.88rem; font-weight:700; margin-bottom:4px; }
+        .dt-cpu-total { font-family:system-ui,sans-serif; font-size:0.88rem; font-weight:700; margin-bottom:4px; }
         .dt-zone-dragon .dt-cpu-total { color:var(--dragon); }
         .dt-zone-tie    .dt-cpu-total { color:var(--tie); }
         .dt-zone-tiger  .dt-cpu-total { color:var(--tiger); }
         .dt-zone-divider { height:1px; background:rgba(255,255,255,0.12); margin:5px 0; }
         .dt-my-label { font-size:0.6rem; color:var(--t3); }
-        .dt-my-bet { font-family:'Baloo 2',sans-serif; font-size:0.95rem; font-weight:800; color:var(--t1); }
+        .dt-my-bet { font-family:system-ui,sans-serif; font-size:0.95rem; font-weight:800; color:var(--t1); }
         .g-dot.d { background:var(--dragon-dim); border:1px solid var(--dragon-border); color:var(--dragon); }
         .g-dot.t { background:var(--tiger-dim);  border:1px solid var(--tiger-border);  color:var(--tiger); }
         .g-dot.e { background:var(--tie-dim);    border:1px solid var(--tie-border);    color:var(--tie); }
@@ -495,7 +506,7 @@
         .slm-cards-area { display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:8px; }
         .slm-card-wrap { text-align:center; }
         .slm-card-label { font-size:0.62rem; color:var(--t2); letter-spacing:1px; margin-bottom:5px; }
-        .slm-width-hint { text-align:center; font-size:0.75rem; color:var(--gold-1); margin-bottom:6px; font-family:'Baloo 2','Noto Sans TC',sans-serif; font-weight:700; letter-spacing:0.5px; }
+        .slm-width-hint { text-align:center; font-size:0.75rem; color:var(--gold-1); margin-bottom:6px; font-family:system-ui,'Noto Sans TC',sans-serif; font-weight:700; letter-spacing:0.5px; }
 
         .slm-rule-note { text-align:center; font-size:0.66rem; color:var(--t2); margin-bottom:12px; letter-spacing:0.3px; }
         .tag-new { display:inline-block; margin-right:6px; padding:1px 8px; border-radius:50px; background:var(--act); color:#fff; font-size:0.6rem; font-weight:800; letter-spacing:1px; vertical-align:1px; }
@@ -514,25 +525,25 @@
         .slm-zone.win-miss { animation:slm-glow-miss 0.5s ease-in-out 5; }
         .slm-zone.win-pole { animation:slm-glow-pole 0.5s ease-in-out 5; }
         .slm-zone-icon { font-size:1.2rem; margin-bottom:2px; }
-        .slm-zone-name { font-family:'Baloo 2','Noto Sans TC',sans-serif; font-size:0.85rem; font-weight:800; letter-spacing:1px; margin-bottom:1px; }
+        .slm-zone-name { font-family:system-ui,'Noto Sans TC',sans-serif; font-size:0.85rem; font-weight:800; letter-spacing:1px; margin-bottom:1px; }
         .slm-zone-hit  .slm-zone-name { color:#10b981; }
         .slm-zone-miss .slm-zone-name { color:var(--dragon); }
         .slm-zone-pole .slm-zone-name { color:var(--brand-gold); }
         .slm-zone-odds { font-size:0.62rem; color:var(--t3); margin-bottom:6px; }
         .slm-cpu-label { font-size:0.58rem; color:var(--t3); }
-        .slm-cpu-total { font-family:'Baloo 2',sans-serif; font-size:0.82rem; font-weight:700; margin-bottom:4px; }
+        .slm-cpu-total { font-family:system-ui,sans-serif; font-size:0.82rem; font-weight:700; margin-bottom:4px; }
         .slm-zone-hit  .slm-cpu-total { color:#10b981; }
         .slm-zone-miss .slm-cpu-total { color:var(--dragon); }
         .slm-zone-pole .slm-cpu-total { color:var(--brand-gold); }
         .slm-zone-divider { height:1px; background:rgba(255,255,255,0.12); margin:4px 0; }
         .slm-my-label { font-size:0.58rem; color:var(--t3); }
-        .slm-my-bet { font-family:'Baloo 2',sans-serif; font-size:0.9rem; font-weight:800; color:var(--t1); }
+        .slm-my-bet { font-family:system-ui,sans-serif; font-size:0.9rem; font-weight:800; color:var(--t1); }
         .g-dot.slm-h { background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.4); color:#10b981; }
         .g-dot.slm-m { background:var(--dragon-dim); border:1px solid var(--dragon-border); color:var(--dragon); }
         .g-dot.slm-p { background:rgba(226,180,90,0.12); border:1px solid rgba(226,180,90,0.38); color:var(--brand-gold); }
 
         .slm-result { display:none; background:rgba(255,255,255,0.04); border:1.5px solid rgba(246,217,138,0.22); border-radius:16px; padding:14px; margin-bottom:12px; text-align:center; animation:panel-rise 0.4s cubic-bezier(0.22,1,0.36,1) both; }
-        .slm-result-text { font-family:'Baloo 2','Noto Sans TC',sans-serif; font-size:1.2rem; font-weight:800; letter-spacing:2px; margin-bottom:4px; }
+        .slm-result-text { font-family:system-ui,'Noto Sans TC',sans-serif; font-size:1.2rem; font-weight:800; letter-spacing:2px; margin-bottom:4px; }
         .slm-result-payout { font-size:0.82rem; color:var(--t2); }
 
         /* ════════ 榜單彈窗 ════════ */
@@ -541,24 +552,184 @@
         .dt-modal { background:#151c3e; border:1.5px solid var(--border); border-radius:28px; width:100%; max-width:360px; max-height:80vh; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 30px 70px rgba(0,0,0,0.55); animation:modal-in 0.35s cubic-bezier(0.22,1,0.36,1) both; }
         @keyframes modal-in { from{opacity:0;transform:scale(0.92) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);} }
         .dt-modal-header { display:flex; justify-content:space-between; align-items:center; padding:20px 22px 16px; border-bottom:1.5px dashed rgba(246,217,138,0.22); flex-shrink:0; }
-        .dt-modal-title { font-family:'Baloo 2','Noto Sans TC',sans-serif; font-size:1rem; font-weight:800; color:var(--brand-gold); letter-spacing:1px; }
+        .dt-modal-title { font-family:system-ui,'Noto Sans TC',sans-serif; font-size:1rem; font-weight:800; color:var(--brand-gold); letter-spacing:1px; }
         .dt-modal-close { background:rgba(255,255,255,0.08); border:none; border-radius:50%; width:30px; height:30px; color:var(--t2); font-size:1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
         .dt-modal-close:hover { background:rgba(255,255,255,0.15); color:var(--t1); }
         .dt-modal-body { overflow-y:auto; padding:16px 22px 22px; flex:1; }
         .dt-modal-body::-webkit-scrollbar { width:3px; }
         .dt-modal-body::-webkit-scrollbar-thumb { background:rgba(246,217,138,0.35); border-radius:3px; }
         .lb-item { display:flex; align-items:center; gap:10px; padding:10px 12px; background:rgba(255,255,255,0.05); border-radius:14px; border:1px solid rgba(246,217,138,0.16); margin-bottom:6px; }
-        .lb-rank { font-family:'Baloo 2',sans-serif; font-size:0.8rem; font-weight:700; color:var(--t3); width:24px; text-align:center; flex-shrink:0; }
+        .lb-rank { font-family:system-ui,sans-serif; font-size:0.8rem; font-weight:700; color:var(--t3); width:24px; text-align:center; flex-shrink:0; }
         .lb-rank.gold { color:#e2b45a; } .lb-rank.silver { color:#aeb6c2; } .lb-rank.bronze { color:#c07a3e; }
         .lb-name { flex:1; font-size:0.85rem; color:var(--t1); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
         .lb-stats { text-align:right; flex-shrink:0; }
-        .lb-score { font-family:'Baloo 2',sans-serif; font-size:0.88rem; font-weight:700; }
+        .lb-score { font-family:system-ui,sans-serif; font-size:0.88rem; font-weight:700; }
         .lb-wr { font-size:0.65rem; color:var(--t3); }
         .lb-empty { text-align:center; font-size:0.82rem; color:var(--t3); padding:30px 0; }
 
         @media (prefers-reduced-motion: reduce) {
             * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.05ms !important; }
         }
+
+        /* ═══════════ 中二格鬥主題（2026-11-30）═══════════
+           配 Aura Clash 特效的 Midnight＋Thunder 色票：墨線粗框、斜切、硬陰影、網點＋速度線。
+           整段覆寫上方樣式，刪掉這段就回到夜空奢華版。不用毛玻璃與常駐動畫，舊手機省效能。 */
+        :root {
+            --ink: #05060c; --panel: #15192b; --panel-2: #101322;
+            --cyan: #18c8ff; --glow: 24,200,255; --gold-hi: #ffdf5c; --crimson: #e8194a; --menace: #b07cff;
+            --brand-pink: #e8194a; --brand-gold: #ffbe2e;
+            --gold-1: #ffe98a; --gold-2: #ffbe2e; --gold-3: #e89614;
+            --card-bg: #15192b; --border: #05060c;
+            --t1: #f4f2fc; --t2: #c3c0dc; --t3: #8f8cab;
+            --act: linear-gradient(180deg, #ff4572, #e8194a);
+            --glass-blur: none;
+            --hud: italic 900 1em/1.2 system-ui, 'Noto Sans TC', sans-serif;
+        }
+        body {
+            background:
+                radial-gradient(rgba(145,165,255,0.08) 1px, transparent 1.6px) 0 0 / 16px 16px,
+                repeating-linear-gradient(112deg, transparent 0 58px, rgba(var(--glow),0.05) 58px 61px, transparent 61px 150px),
+                radial-gradient(700px 480px at 50% -10%, rgba(var(--glow),0.18), transparent 65%),
+                radial-gradient(800px 600px at 50% 112%, rgba(255,190,46,0.13), transparent 60%),
+                #0b0d17;
+        }
+        .card, .game-toggle, .game-content, .dt-modal {
+            background: var(--panel); border: 3px solid var(--ink);
+            backdrop-filter: none; -webkit-backdrop-filter: none;
+        }
+        .card { border-radius: 10px; box-shadow: 0 0 0 2px rgba(var(--glow),0.5), 10px 10px 0 var(--ink); }
+        .card::before, .card::after { border-color: var(--cyan); border-width: 3px; border-radius: 0; }
+        .rank-status-bar, .res-accent-bar { animation: none; height: 6px; }
+        .rank-status-bar::after {
+            content: 'ゴゴゴゴ'; position: absolute; top: 20px; right: 14px; pointer-events: none;
+            font: italic 900 17px/1 system-ui, sans-serif; letter-spacing: -2px; color: var(--menace);
+            -webkit-text-stroke: 1px var(--ink); text-shadow: 2px 2px 0 var(--ink); transform: rotate(-9deg);
+        }
+
+        /* 標題：格鬥遊戲 LOGO，三段賽璐璐色＋墨線 */
+        h1 {
+            font: italic 900 clamp(2.4rem, 12vw, 3.1rem)/1.15 system-ui, 'Noto Sans TC', sans-serif;
+            background: linear-gradient(180deg, #fff 0 42%, var(--gold-hi) 42% 68%, var(--cyan) 68% 100%);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            -webkit-text-stroke: 1.5px var(--ink); animation: none;
+            filter: drop-shadow(4px 4px 0 var(--ink)) drop-shadow(0 0 16px rgba(var(--glow),0.35));
+            transform: skewX(-7deg); letter-spacing: 1px; text-indent: 0;
+        }
+        .title-bar { width: 96px; height: 7px; border-radius: 0; transform: skewX(-35deg); box-shadow: 3px 3px 0 var(--ink); }
+        .title-ornament i { height: 3px; background: var(--cyan); transform: skewX(-35deg); }
+        .title-ornament span {
+            font: var(--hud); font-size: 0.86rem; letter-spacing: 6px; color: var(--gold-hi);
+            background: var(--ink); padding: 5px 12px 5px 18px; border-left: 4px solid var(--crimson);
+            transform: skewX(-12deg); box-shadow: 3px 3px 0 rgba(var(--glow),0.55);
+        }
+        .h-sub { color: var(--cyan); font-style: italic; }
+
+        /* 標籤：HUD 斜切小牌 */
+        label {
+            display: inline-block; font: var(--hud); font-size: 0.74rem; color: var(--cyan);
+            background: var(--ink); padding: 5px 12px 5px 10px; border-left: 4px solid var(--gold-2);
+            transform: skewX(-10deg); letter-spacing: 1px; margin-bottom: 12px;
+        }
+        label small { color: var(--t3); font-size: 0.62rem; letter-spacing: 1.5px; margin-left: 6px; }
+        input[type="number"], select {
+            border: 3px solid var(--ink); border-radius: 8px; background: var(--panel-2);
+            box-shadow: 0 4px 0 var(--ink), inset 0 0 0 1px rgba(255,255,255,0.07); font-style: italic; font-weight: 800;
+        }
+        input[type="number"]:focus, select:focus {
+            border-color: var(--cyan); background: var(--panel-2);
+            box-shadow: 0 4px 0 var(--ink), 0 0 0 3px rgba(var(--glow),0.35);
+        }
+        .current-rank-tag {
+            border-radius: 4px; border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+            font-style: italic; font-weight: 900; letter-spacing: 1px; transform: skewX(-10deg);
+        }
+
+        /* 按鈕：斜切＋墨線＋硬陰影，按下會沉 */
+        .btn-target, .btn-small, .g-btn-mini, .g-btn-lb, .g-btn-restart {
+            border: 3px solid var(--ink); border-radius: 6px; background: var(--panel-2); color: var(--t1);
+            box-shadow: 0 4px 0 var(--ink); transform: skewX(-8deg); font-style: italic; font-weight: 900;
+            transition: transform 0.12s, box-shadow 0.12s, background 0.2s, color 0.2s;
+        }
+        .btn-target:hover, .btn-small:hover, .g-btn-mini:hover, .g-btn-lb:hover, .g-btn-restart:hover {
+            border-color: var(--ink); color: var(--cyan); transform: skewX(-8deg) translateY(-2px);
+        }
+        .btn-target:active, .btn-small:active, .g-btn-mini:active, .g-btn-lb:active, .g-btn-restart:active {
+            transform: skewX(-8deg) translateY(3px); box-shadow: 0 1px 0 var(--ink);
+        }
+        .g-btn-lb { color: var(--gold-hi); }
+        .btn-target.active, .btn-small.active { position: relative; border-color: var(--ink); transform: skewX(-8deg) translateY(-2px); box-shadow: 0 0 0 2px var(--gold-hi), 0 6px 0 var(--ink); }
+        .btn-small.active { background: var(--gold-2); color: var(--ink); }
+        .btn-target.active::after {
+            content: 'P1'; position: absolute; top: -11px; right: -7px; padding: 2px 5px;
+            font: italic 900 10px/1.2 system-ui, sans-serif; color: #fff; background: var(--crimson);
+            border: 2px solid var(--ink); transform: rotate(10deg);
+        }
+
+        /* 結果卡：必殺技結算框 */
+        .result-panel { border: 3px solid var(--ink); border-radius: 10px; background: var(--panel-2); box-shadow: 0 0 0 2px rgba(255,190,46,0.6), 8px 8px 0 var(--ink); }
+        .result-panel::before, .result-panel::after { border-color: var(--gold-hi); border-width: 3px; border-radius: 0; }
+        .res-header { border-bottom: 3px dashed rgba(255,255,255,0.08); }
+        .res-crest i { height: 3px; background: var(--gold-2); }
+        .res-crest span { border-radius: 4px; border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transform: skewX(-10deg); font-style: italic; }
+        .res-money { font-style: italic; filter: drop-shadow(3px 3px 0 var(--ink)); }
+        .strategy-box, .budget-result, .g-winrate-box, .g-chips-bar { border: 3px solid var(--ink); border-radius: 8px; background: var(--panel-2); box-shadow: 0 4px 0 var(--ink); }
+
+        /* 遊戲區 */
+        .game-toggle { border-radius: 10px; box-shadow: 0 0 0 2px rgba(var(--glow),0.35), 8px 8px 0 var(--ink); }
+        .game-toggle:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px rgba(var(--glow),0.6), 8px 10px 0 var(--ink); }
+        .game-toggle.opened { border-radius: 10px 10px 0 0; }
+        .game-content { border-top: none; border-radius: 0 0 10px 10px; box-shadow: 8px 8px 0 var(--ink); }
+        .dt-toggle-title, .slm-toggle-title { font-style: italic; font-weight: 900; color: var(--gold-hi); text-shadow: 2px 2px 0 var(--ink); }
+        .g-chip { border: 2.5px solid var(--ink); box-shadow: 0 3px 0 var(--ink); font-style: italic; font-weight: 900; }
+        .dt-zone, .slm-zone { border-width: 3px; border-radius: 8px; box-shadow: 0 5px 0 var(--ink); }
+        .playing-card { border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+        .dt-modal-overlay { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(5,6,12,0.78); }
+        .dt-modal { border-radius: 10px; box-shadow: 0 0 0 2px rgba(var(--glow),0.5), 10px 10px 0 var(--ink); }
+        .dt-modal-title { font-style: italic; font-weight: 900; }
+
+        /* 模式分頁：一次只顯示一區，遊戲標題列變成看板、不能再收合 */
+        .g-aura-tabs { display: block; width: 100%; max-width: 480px; margin: 0 auto 4px; position: relative; z-index: 3; }
+        :root.tabbed .game-toggle { pointer-events: none; }
+        :root.tabbed .toggle-arrow { display: none; }
+        :root.tabbed .game-wrapper { margin-top: 0; }
+
+        /* 對外連結：每頁最下面一行兩顆小按鈕 */
+        .g-links-row { display: flex; gap: 12px; }
+        .g-links-title {
+            display: inline-block; margin-bottom: 12px; font: var(--hud); font-size: 0.74rem; letter-spacing: 1px; color: var(--cyan);
+            background: var(--ink); padding: 5px 12px 5px 10px; border-left: 4px solid var(--gold-2); transform: skewX(-10deg);
+        }
+        .g-links { display: block; width: 100%; max-width: 480px; margin: 22px auto 0; padding: 0 4px; position: relative; z-index: 2; }
+        .g-link {
+            flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; height: 38px; padding: 0 8px; white-space: nowrap;
+            border: 3px solid var(--ink); border-radius: 6px; font: var(--hud); font-size: 0.84rem; letter-spacing: 1px; text-decoration: none;
+            box-shadow: 0 4px 0 var(--ink); transform: skewX(-8deg); transition: transform 0.12s, box-shadow 0.12s;
+        }
+        .g-link:active { transform: skewX(-8deg) translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+        .g-link-cell { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+        .g-link-cell .g-link { flex: none; width: 100%; }
+        .g-link-by { font-size: 0.72rem; font-weight: 700; color: var(--t3); }
+        .g-link:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 3px; }
+        .g-village { background: #5bc0ff; color: var(--ink); }
+        .g-line { background: #06c755; color: #fff; }
+
+        /* 聯絡我表單（沿用 GN711，換成中二格鬥外觀） */
+        .cform { margin-top: 32px; display: flex; flex-direction: column; gap: 10px; }
+        .cform label { align-self: flex-start; }
+        .cform-hint { margin: 0 0 4px; font-size: 0.8rem; font-weight: 700; color: var(--t2); }
+        .cform input, .cform textarea {
+            width: 100%; padding: 12px 14px; border: 3px solid var(--ink); border-radius: 8px; background: var(--panel-2);
+            color: var(--t1); font: inherit; font-size: 0.95rem; box-shadow: 0 4px 0 var(--ink); outline: none; resize: vertical;
+        }
+        .cform input:focus, .cform textarea:focus { border-color: var(--cyan); }
+        .btn-send {
+            align-self: flex-end; padding: 11px 24px; border: 3px solid var(--ink); border-radius: 6px; background: var(--act); color: #fff;
+            font: var(--hud); font-size: 0.9rem; box-shadow: 0 4px 0 var(--ink); transform: skewX(-8deg); cursor: pointer;
+        }
+        .btn-send:active { transform: skewX(-8deg) translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+        .btn-send:disabled { opacity: 0.5; cursor: wait; }
+        .send-status { display: none; font-size: 0.8rem; font-weight: 700; text-align: right; }
+
     </style>
 </head>
 <body onload="initAll()">
@@ -572,13 +743,13 @@
         <div class="h-sub">CANS → CROWN</div>
 
         <div class="input-group">
-            <label>現在讚數 (本頁 › 貴族等級 › 左下黃色數字)</label>
+            <label>現在讚數</label>
             <input type="number" id="currZan" value="0" inputmode="numeric" pattern="[0-9]*" oninput="updateRank()" onclick="this.select()">
             <div id="rankDisplay" class="current-rank-tag">目前爵位：V0</div>
         </div>
 
         <div class="input-group">
-            <label>選擇目標</label>
+            <label>選擇目標<small>SELECT YOUR DESTINY</small></label>
             <select id="targetRank" onchange="updateTargetColor()" style="display:none;">
                 <option value="25500"    data-rank="1">劍客</option>
                 <option value="175500"   data-rank="2">騎士</option>
@@ -600,7 +771,7 @@
         </div>
 
         <div class="input-group">
-            <label>加倍讚倍數</label>
+            <label>加倍讚倍數<small>COMBO BOOST</small></label>
             <input type="number" id="multi" value="1" style="display:none;">
             <div class="quick-btn-grid">
                 <button class="btn-small" onclick="setMulti(30, this)">30x</button>
@@ -672,6 +843,16 @@
             所有爵位全部適用<br>
         </div>
 
+        <div class="cform">
+            <p class="cform-hint">有問題、BUG 或想許願的功能，請透過下方告知 👇</p>
+            <label for="cName">名稱</label>
+            <input type="text" id="cName" maxlength="40" placeholder="初次見面😀" autocomplete="nickname">
+            <label for="cMsg">內容</label>
+            <textarea id="cMsg" rows="2" maxlength="1000" placeholder="喜歡你的聲音❤️"></textarea>
+            <button type="button" id="sendBtn" class="btn-send" onclick="doSend()">🚀 Send</button>
+            <div class="send-status" id="sendStatus" role="status"></div>
+        </div>
+
         <div class="note">
             高罐頭禮物讚數更高<br>
             匯率：NT$1 ≈ 2 罐頭<br>
@@ -724,13 +905,13 @@
                         <div style="font-size:0.65rem;color:var(--t2);letter-spacing:1px;margin-bottom:6px;">🐲 龍</div>
                         <div class="playing-card" id="dtDragonCard"><div class="c-rank" id="dtDragonRank">—</div><div class="c-suit" id="dtDragonSuit"></div></div>
                     </div>
-                    <div style="font-family:'Baloo 2',sans-serif;font-size:1.1rem;font-weight:800;color:var(--t3);">VS</div>
+                    <div style="font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:800;color:var(--t3);">VS</div>
                     <div class="card-persp" style="text-align:center;">
                         <div style="font-size:0.65rem;color:var(--t2);letter-spacing:1px;margin-bottom:6px;">🐯 虎</div>
                         <div class="playing-card" id="dtTigerCard"><div class="c-rank" id="dtTigerRank">—</div><div class="c-suit" id="dtTigerSuit"></div></div>
                     </div>
                 </div>
-                <div style="font-family:'Baloo 2',sans-serif;font-size:1.2rem;font-weight:800;letter-spacing:2px;margin-bottom:4px;" id="dtWinner"></div>
+                <div style="font-family:system-ui,sans-serif;font-size:1.2rem;font-weight:800;letter-spacing:2px;margin-bottom:4px;" id="dtWinner"></div>
                 <div style="font-size:0.82rem;color:var(--t2);" id="dtPayout"></div>
             </div>
             <!-- 下注區 -->
@@ -913,6 +1094,21 @@
         </div>
     </div>
 
+    <!-- 對外連結（放在最下面，切到哪個分頁都接在該頁內容後）：GN 的 PISCO 做的村莊遊戲、LINE 紅包通知群 -->
+    <nav class="g-links" aria-label="友站連結">
+        <div class="g-links-title">友站連結</div>
+        <div class="g-links-row">
+            <div class="g-link-cell">
+                <a class="g-link g-village" href="https://village-zero.vercel.app/" target="_blank" rel="noopener" title="GN 的 PISCO 製作">🏡 village-zero</a>
+                <small class="g-link-by">作者：PISCO</small>
+            </div>
+            <div class="g-link-cell">
+                <a class="g-link g-line" href="https://line.me/ti/g2/BjyE9U1BDN4e-XDbjjLQlHd0NS4imSCfEuNajw" target="_blank" rel="noopener" title="加入 GN紅包群（八方來財），發紅包第一時間通知">🧧 LINE 紅包群</a>
+                <small class="g-link-by">發紅包第一時間通知</small>
+            </div>
+        </div>
+    </nav>
+
     <!-- 榜單彈窗（共用） -->
     <div class="dt-modal-overlay" id="dtModalOverlay" onclick="closeLbOutside(event)">
         <div class="dt-modal">
@@ -1059,6 +1255,7 @@
         const prog=target>0?Math.min(1,curr/target):0;
         document.getElementById('ringFg').style.strokeDashoffset=(188.5*(1-prog)).toFixed(1);
         document.getElementById('ringPct').textContent=Math.floor(prog*100)+'%';
+        if(window.gnProg)window.gnProg(prog);
         let giftHTML;
         if(diff===0) giftHTML=`<span style="color:var(--brand-gold)">已達目標爵位！🎉</span>`;
         else if(remainingCan===0) giftHTML=`建議補齊：<br><span class="nw"><span class="gift-tag">${count9999}</span> 顆 9999 罐頭</span>`;
@@ -1488,6 +1685,20 @@
     function slmUpdateWinRate(){const el=document.getElementById('slmWrNum'),adv=document.getElementById('slmWrAdvice');if(slmBetRounds===0){el.textContent='—';return;}const rate=Math.round(slmWins/slmBetRounds*100);el.textContent=rate+'%';if(rate>=70){el.style.color='var(--brand-gold)';adv.textContent='手氣超旺 🔥';}else if(rate>=50){el.style.color='#10b981';adv.textContent='不錯，繼續 💪';}else if(rate>=30){el.style.color='var(--brand-pink)';adv.textContent='普普，小賭怡情 😅';}else{el.style.color='var(--dragon)';adv.textContent=`今天先算了吧 🙃`;}}
     function slmUploadScore(){let name=document.getElementById('slmName').value.trim()||'User';uploadScore('slm',name,slmSession,slmWins,slmBetRounds,slmSid);openLb('slm');}
     function slmRestart(){clearInterval(slmTimerInt);slmTimerInt=null;clearTimeout(slmNextT);slmNextT=null;slmDealing=false;slmSid=newSid('slm');const raw=document.getElementById('slmChipsInput').value.replace(/,/g,'');slmChips=Math.min(100000000,Math.max(10,parseInt(raw)||100000));slmStartChips=slmChips;slmSession=0;slmBets={hit:0,miss:0,pole:0};slmLastBets={hit:0,miss:0,pole:0};slmWins=0;slmBetRounds=0;slmHistory=[];slmSelectedChip=null;slmSelectedChipEl=null;slmNo=slmGenNo();document.querySelectorAll('#slmContent .g-chip').forEach(c=>c.classList.remove('chip-selected'));document.getElementById('slmWrNum').textContent='—';document.getElementById('slmWrAdvice').textContent='尚未開始，手氣未知 🎲';slmUpdateChips();slmUpdateBets();slmRenderHistory();slmUpdateNo();slmNewRound();}
+
+    /* ══ 聯絡我：沿用 GN711 的 EmailJS 服務與範本，名稱前加 [GN000] 才分得出是哪頁寄的（範本會顯示在「回報主播」那行） ══ */
+    function sendMsg(txt,ok){const s=document.getElementById('sendStatus');s.textContent=txt;s.style.display='block';s.style.color=ok?'var(--cyan)':'var(--dragon)';}
+    function doSend(){
+        const btn=document.getElementById('sendBtn');
+        const name=document.getElementById('cName').value.trim();
+        const msg=document.getElementById('cMsg').value.trim();
+        if(!name||!msg){sendMsg('請完整填寫名稱與內容',false);return;}
+        if(!window.emailjs){sendMsg('寄信服務還沒載入，請稍後再試',false);return;}
+        btn.textContent='傳送中...';btn.disabled=true;
+        emailjs.send('service_ftxzhbu','template_905rmdk',{from_name:'[GN000] '+name,message:msg})
+            .then(()=>{sendMsg('回報已送達 ✅',true);document.getElementById('cName').value='';document.getElementById('cMsg').value='';btn.textContent='🚀 好啦我會看的';btn.disabled=false;},
+            ()=>{sendMsg('傳送失敗，請再試一次',false);btn.textContent='🚀 Send';btn.disabled=false;});
+    }
     </script>
 
     <!-- ✦ 純視覺特效層（不影響任何計算/遊戲邏輯） ✦ -->
@@ -1559,6 +1770,7 @@
         }
         window.gnBigWin = function(){
           coinRain();
+          if (window.gnSay) window.gnSay('天選之人！', '10 倍以上入袋——今晚的主角就是你。');
           try { navigator.vibrate && navigator.vibrate([30,50,30]); } catch(e){}
         };
 
@@ -1645,6 +1857,86 @@
         } catch(e){}
     });
 })();
+</script>
+<script type="module">
+    // Aura Clash 特效（gn-aura.js，MIT）：減少動態、lite、不支援 WebGL2 時不載入，保留原本元件
+    const h = document.documentElement;
+    const gl2 = !!document.createElement('canvas').getContext('webgl2');
+    if (gl2 && !matchMedia('(prefers-reduced-motion: reduce)').matches && !h.classList.contains('lite')) {
+        // twos＝每秒 12 格的手繪動畫；gn-aura.js 有修補成只在換格時重畫，舊手機也跑得動
+        Object.assign(h.dataset, { auraTheme: 'dark', auraElement: 'thunder', auraMotion: 'twos' });
+        await import('./gn-aura.js');
+        AuraClash.muted = true;
+        // 元件樣式表在 adoptedStyleSheets，順序比 <style> 後面，所以覆寫要 !important
+        const fit = (el, css) => { const s = document.createElement('style'); s.textContent = css; el.shadowRoot.append(s); };
+
+        // 讚數輸入框：打字集氣（保留數字鍵盤）
+        const old = document.getElementById('currZan');
+        const ki = document.createElement('aura-input');
+        ki.id = 'currZan'; ki.className = 'g-aura-input';
+        ki.setAttribute('value', old.value); ki.setAttribute('placeholder', '輸入讚數，解放封印'); ki.setAttribute('label', '現在讚數');
+        ki.addEventListener('input', () => updateRank());
+        old.replaceWith(ki);
+        const field = ki.shadowRoot.querySelector('input');
+        field.inputMode = 'numeric'; field.setAttribute('pattern', '[0-9]*');
+        field.addEventListener('click', () => field.select());
+        fit(ki, '.stage{min-height:0!important} .ki{width:100%!important;padding:38px 0 4px!important} .line{display:none!important}');
+
+        // 爵位進度：進度環換成三段集氣條（33／66／100%）
+        const box = document.createElement('div');
+        box.className = 'g-aura-meter-box';
+        box.innerHTML = '<aura-meter label="爵位進度"></aura-meter><div class="ring-cap"></div>';
+        const ring = document.querySelector('#resBoard .progress-wrap');
+        ring.before(box); ring.style.display = 'none'; // doCalc 仍會更新 ringFg／ringPct，留著但藏起來
+        const meter = box.firstElementChild, cap = box.lastElementChild;
+        fit(meter, '.stage{min-height:0!important} .meter-wrap{width:100%!important} .line{display:none!important}');
+        window.gnProg = (p) => { meter.value = Math.round(p * 100); cap.textContent = '爵位進度 ' + Math.floor(p * 100) + '%'; };
+        window.gnProg((parseInt(document.getElementById('ringPct').textContent) || 0) / 100);
+        for (const b of document.querySelectorAll('.g-btn-deal')) {
+            const a = document.createElement('aura-button');
+            a.id = b.id; a.className = 'g-aura-deal';
+            a.setAttribute('label', b.textContent.trim());
+            a.setAttribute('onclick', b.getAttribute('onclick'));
+            a.disabled = b.disabled;
+            b.replaceWith(a);
+            fit(a, '.unleash{white-space:nowrap!important;padding:13px 26px 13px 22px!important}');
+        }
+        // 切入通知：大贏用（window.gnSay）
+        const wrap = document.createElement('div');
+        wrap.className = 'g-aura-toast';
+        wrap.innerHTML = '<aura-toast></aura-toast>';
+        wrap.addEventListener('aura-dismiss', () => setTimeout(() => wrap.classList.remove('on'), 1000));
+        document.body.append(wrap);
+        const toast = wrap.firstElementChild;
+        let toastT;
+        window.gnSay = (head, msg) => {
+            wrap.classList.add('on');
+            toast.shadowRoot.querySelector('.toast b').textContent = head;
+            toast.arrive(msg);
+            clearTimeout(toastT); toastT = setTimeout(() => toast.open && toast.dismiss(), 3000);
+        };
+
+        // 模式分頁：一次只顯示一區；離開遊戲就收合（停計時，避免背景自己開局）
+        const card = document.querySelector('.card');
+        const [dtW, slmW] = document.querySelectorAll('.game-wrapper');
+        const tabs = document.createElement('aura-tabs');
+        tabs.className = 'g-aura-tabs';
+        tabs.setAttribute('tabs', '貴族計算|龍虎鬥|射龍門');
+        card.before(tabs);
+        fit(tabs, '.stage{min-height:0!important} .line{display:none!important} [role=tabpanel]{display:none!important}');
+        h.classList.add('tabbed');
+        const show = (i) => {
+            card.style.display = i === 0 ? '' : 'none';
+            dtW.style.display = i === 1 ? '' : 'none';
+            slmW.style.display = i === 2 ? '' : 'none';
+            if ((i === 1) !== dtOpen) toggleDT();
+            if ((i === 2) !== slmOpen) toggleSLM();
+        };
+        tabs.addEventListener('change', (e) => show(e.detail));
+        show(0);
+
+
+    }
 </script>
 </body>
 </html>

@@ -713,7 +713,7 @@
         .g-village { background: #5bc0ff; color: var(--ink); }
         .g-line { background: #06c755; color: #fff; }
 
-        /* 聯絡我表單（沿用 GN711，換成中二格鬥外觀） */
+        /* 聯絡我表單（中二格鬥外觀） */
         .cform { margin-top: 32px; display: flex; flex-direction: column; gap: 10px; }
         .cform label { align-self: flex-start; }
         .cform-hint { margin: 0 0 4px; font-size: 0.8rem; font-weight: 700; color: var(--t2); }
@@ -1686,7 +1686,7 @@
     function slmUploadScore(){let name=document.getElementById('slmName').value.trim()||'User';uploadScore('slm',name,slmSession,slmWins,slmBetRounds,slmSid);openLb('slm');}
     function slmRestart(){clearInterval(slmTimerInt);slmTimerInt=null;clearTimeout(slmNextT);slmNextT=null;slmDealing=false;slmSid=newSid('slm');const raw=document.getElementById('slmChipsInput').value.replace(/,/g,'');slmChips=Math.min(100000000,Math.max(10,parseInt(raw)||100000));slmStartChips=slmChips;slmSession=0;slmBets={hit:0,miss:0,pole:0};slmLastBets={hit:0,miss:0,pole:0};slmWins=0;slmBetRounds=0;slmHistory=[];slmSelectedChip=null;slmSelectedChipEl=null;slmNo=slmGenNo();document.querySelectorAll('#slmContent .g-chip').forEach(c=>c.classList.remove('chip-selected'));document.getElementById('slmWrNum').textContent='—';document.getElementById('slmWrAdvice').textContent='尚未開始，手氣未知 🎲';slmUpdateChips();slmUpdateBets();slmRenderHistory();slmUpdateNo();slmNewRound();}
 
-    /* ══ 聯絡我：沿用 GN711 的 EmailJS 服務與範本，名稱前加 [GN000] 才分得出是哪頁寄的（範本會顯示在「回報主播」那行） ══ */
+    /* ══ 聯絡我：EmailJS 寄信，名稱前加 [GN000] 分辨來源 ══ */
     function sendMsg(txt,ok){const s=document.getElementById('sendStatus');s.textContent=txt;s.style.display='block';s.style.color=ok?'var(--cyan)':'var(--dragon)';}
     function doSend(){
         const btn=document.getElementById('sendBtn');

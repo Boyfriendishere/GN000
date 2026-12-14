@@ -751,7 +751,6 @@
         .chat-who { display: flex; gap: 8px; align-items: baseline; margin-bottom: 4px; font-size: 0.74rem; font-weight: 800; color: var(--cyan); }
         .chat-msg.me .chat-who { justify-content: flex-end; color: var(--gold-hi); }
         .chat-who time { font-weight: 600; color: var(--t3); }
-        .chat-who button { border: 0; padding: 2px 6px; background: none; color: var(--t2); font-size: 0.8rem; cursor: pointer; }
         .chat-text {
             width: fit-content; max-width: 100%; padding: 9px 13px; border: 2.5px solid var(--ink); border-radius: 4px 12px 12px 12px;
             background: #232946; color: var(--t1); font-size: 0.95rem; line-height: 1.5; overflow-wrap: anywhere;
@@ -1770,10 +1769,6 @@
         const store={get(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
         let cid=store.get('gn_chat_cid');
         if(!cid){cid=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');store.set('gn_chat_cid',cid);}
-        // 站長：開一次「網址#admin=金鑰」，這台裝置就會出現刪除鈕
-        const am=location.hash.match(/^#admin=(.+)$/);
-        if(am){store.set('gn_chat_admin',decodeURIComponent(am[1]));history.replaceState(null,'',location.pathname);}
-        const admin=store.get('gn_chat_admin');
         card.hidden=false;
         nameEl.value=store.get('gn_chat_name');
 
@@ -1802,7 +1797,6 @@
             list.replaceChildren(...(data.messages.length?data.messages.map(m=>{
                 const li=el('li','chat-msg'+(m.me?' me':'')),who=el('div','chat-who');
                 who.append(el('span','',m.name),el('time','',when(m.ts)));
-                if(admin){const x=el('button','','✕');x.type='button';x.setAttribute('aria-label','刪除這則留言');x.onclick=()=>remove(m.id);who.append(x);}
                 li.append(who,linkify(m.text));
                 return li;
             }):[el('li','chat-empty','還沒有人說話，你先來')]));
@@ -1821,10 +1815,6 @@
         function tick(){
             clearInterval(timer);timer=null;
             if(visible&&!document.hidden){load();timer=setInterval(load,8000);}
-        }
-        async function remove(id){
-            try{await call('/messages/'+id,{method:'DELETE',headers:{Authorization:'Bearer '+admin}});load();}
-            catch(e){say(e.data?e.message:'刪除失敗，請再試一次');}
         }
 
         // 真人驗證：需要時才載入 Cloudflare Turnstile

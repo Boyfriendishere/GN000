@@ -733,6 +733,46 @@
         .btn-send:disabled { opacity: 0.5; cursor: wait; }
         .send-status { display: none; font-size: 0.8rem; font-weight: 700; text-align: right; }
 
+        /* 留言區：群組聊天 */
+        .chat-card { margin-top: 16px; text-align: left; }
+        .chat-card[hidden] { display: none; }
+        @media (max-width: 480px) { .chat-card { padding: 30px 14px 34px; } .chat-title { padding-left: 14px; } } /* 真人驗證框最窄 300px */
+        :root.tabbed .chat-card { margin-top: 0; }
+        .chat-title { font: var(--hud); font-size: 1.15rem; color: var(--gold-hi); text-shadow: 2px 2px 0 var(--ink); margin: 0 0 12px; }
+        .chat-list {
+            height: min(52vh, 440px); overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 14px 12px; list-style: none;
+            display: flex; flex-direction: column; gap: 12px;
+            border: 3px solid var(--ink); border-radius: 8px; background: var(--panel-2); box-shadow: 0 4px 0 var(--ink);
+        }
+        .chat-list:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 2px; }
+        .chat-empty { margin: auto; color: var(--t3); font-size: 0.85rem; font-weight: 700; }
+        .chat-msg { max-width: 82%; align-self: flex-start; }
+        .chat-msg.me { align-self: flex-end; }
+        .chat-who { display: flex; gap: 8px; align-items: baseline; margin-bottom: 4px; font-size: 0.74rem; font-weight: 800; color: var(--cyan); }
+        .chat-msg.me .chat-who { justify-content: flex-end; color: var(--gold-hi); }
+        .chat-who time { font-weight: 600; color: var(--t3); }
+        .chat-who button { border: 0; padding: 2px 6px; background: none; color: var(--t2); font-size: 0.8rem; cursor: pointer; }
+        .chat-text {
+            width: fit-content; max-width: 100%; padding: 9px 13px; border: 2.5px solid var(--ink); border-radius: 4px 12px 12px 12px;
+            background: #232946; color: var(--t1); font-size: 0.95rem; line-height: 1.5; overflow-wrap: anywhere;
+        }
+        .chat-msg.me .chat-text { margin-left: auto; border-radius: 12px 4px 12px 12px; background: var(--gold-2); color: var(--ink); font-weight: 600; }
+        .chat-text a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
+        .chat-form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+        .chat-form input {
+            min-width: 0; padding: 12px 14px; border: 3px solid var(--ink); border-radius: 8px; background: var(--panel-2); color: var(--t1);
+            font: inherit; font-size: 16px; box-shadow: 0 4px 0 var(--ink); outline: none;
+        }
+        .chat-form input:focus { border-color: var(--cyan); }
+        #chatName { flex: 1 0 100%; }
+        #chatText { flex: 1 1 0; }
+        .chat-form .btn-send { align-self: stretch; padding: 0 20px; }
+        .chat-verify { flex: 1 0 100%; }
+        .chat-verify[hidden] { display: none; }
+        .chat-verify p { margin: 0 0 8px; font-size: 0.8rem; font-weight: 700; color: var(--t2); }
+        .chat-note { margin: 6px 0 0; font-size: 0.72rem; font-weight: 700; color: var(--t3); }
+        .chat-status { margin: 10px 0 0; min-height: 1.2em; font-size: 0.8rem; font-weight: 700; color: #ff8a8a; }
+
     </style>
 </head>
 <body onload="initAll()">
@@ -1095,6 +1135,20 @@
             </div>
             <div class="g-subtitle">娛樂用途盡可能與之相同<br>參考手機要不要去過爐用</div>
         </div>
+    </div>
+
+    <!-- 留言區：群組聊天，後端沒設定時整塊不顯示 -->
+    <div class="card chat-card" id="chatCard" hidden>
+        <h2 class="chat-title">留言區</h2>
+        <ul class="chat-list" id="chatList" tabindex="0" aria-label="留言內容"></ul>
+        <form class="chat-form" id="chatForm">
+            <input type="text" id="chatName" maxlength="12" placeholder="暱稱" aria-label="暱稱" autocomplete="nickname" required>
+            <div class="chat-verify" id="chatVerify" hidden><p>先確認你是真人，每講 10 句會再確認一次</p><div id="chatTurnstile"></div></div>
+            <input type="text" id="chatText" maxlength="200" placeholder="說點什麼…" aria-label="訊息" autocomplete="off" enterkeyhint="send" required>
+            <button type="submit" class="btn-send" id="chatSend">送出</button>
+        </form>
+        <p class="chat-status" id="chatStatus" role="status"></p>
+        <p class="chat-note">留言所有人都看得到，30 天後自動刪除</p>
     </div>
 
     <!-- 對外連結（放在最下面，切到哪個分頁都接在該頁內容後）：GN 的 PISCO 做的村莊遊戲、LINE 紅包通知群 -->
@@ -1703,6 +1757,110 @@
             .then(()=>{sendMsg('回報已送達 ✅',true);document.getElementById('cName').value='';document.getElementById('cMsg').value='';btn.textContent='🚀 好啦我會看的';btn.disabled=false;},
             ()=>{sendMsg('傳送失敗，請再試一次',false);btn.textContent='🚀 Send';btn.disabled=false;});
     }
+
+    /* ══ 留言區：畫面看得到時才連線，每 8 秒更新 ══ */
+    (function(){
+        const LOCAL=location.hostname==='localhost';
+        // 本機用 Cloudflare 官方測試金鑰
+        const API=LOCAL?'http://localhost:8787':'https://gn-chat.pages.dev';
+        const SITEKEY=LOCAL?'1x00000000000000000000AA':'0x4AAAAAAGucCnh-sUxCgQE4';
+        if(!API)return;
+        const $=id=>document.getElementById(id);
+        const card=$('chatCard'),list=$('chatList'),nameEl=$('chatName'),textEl=$('chatText'),btn=$('chatSend'),verify=$('chatVerify');
+        const store={get(k){try{return localStorage.getItem(k)||'';}catch(e){return '';}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+        let cid=store.get('gn_chat_cid');
+        if(!cid){cid=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');store.set('gn_chat_cid',cid);}
+        // 站長：開一次「網址#admin=金鑰」，這台裝置就會出現刪除鈕
+        const am=location.hash.match(/^#admin=(.+)$/);
+        if(am){store.set('gn_chat_admin',decodeURIComponent(am[1]));history.replaceState(null,'',location.pathname);}
+        const admin=store.get('gn_chat_admin');
+        card.hidden=false;
+        nameEl.value=store.get('gn_chat_name');
+
+        let visible=false,timer=null,last='',needVerify=false,widget=null,tsLoading=false,sending=false;
+        const say=t=>{$('chatStatus').textContent=t||'';};
+        const when=ts=>{const d=new Date(ts),p=n=>String(n).padStart(2,'0'),hm=p(d.getHours())+':'+p(d.getMinutes());return d.toDateString()===new Date().toDateString()?hm:(d.getMonth()+1)+'/'+d.getDate()+' '+hm;};
+        const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
+
+        // 網址變成可點的連結；只認 http(s) 與 www，其餘一律當純文字
+        function linkify(text){
+            const box=el('div','chat-text');let at=0;
+            for(const m of text.matchAll(/(?:https?:\/\/|www\.)[\x21-\x7e]+/gi)){
+                const url=m[0].replace(/[.,!?;:'")\]>]+$/,''),a=el('a','',url);
+                a.href=/^www/i.test(url)?'https://'+url:url;a.target='_blank';a.rel='noopener noreferrer nofollow ugc';
+                box.append(text.slice(at,m.index),a);at=m.index+url.length;
+            }
+            box.append(text.slice(at));
+            return box;
+        }
+        function render(data,toEnd){
+            setVerify(data.verify);
+            const key=JSON.stringify(data.messages);
+            if(key===last)return;
+            const atEnd=!last||list.scrollHeight-list.scrollTop-list.clientHeight<60,top=list.scrollTop;
+            last=key;
+            list.replaceChildren(...(data.messages.length?data.messages.map(m=>{
+                const li=el('li','chat-msg'+(m.me?' me':'')),who=el('div','chat-who');
+                who.append(el('span','',m.name),el('time','',when(m.ts)));
+                if(admin){const x=el('button','','✕');x.type='button';x.setAttribute('aria-label','刪除這則留言');x.onclick=()=>remove(m.id);who.append(x);}
+                li.append(who,linkify(m.text));
+                return li;
+            }):[el('li','chat-empty','還沒有人說話，你先來')]));
+            list.scrollTop=toEnd||atEnd?list.scrollHeight:top;
+        }
+        async function call(path,opt){
+            const r=await fetch(API+path,opt),d=await r.json();
+            if(!r.ok)throw Object.assign(new Error(d.error),{data:d});
+            return d;
+        }
+        async function load(){
+            if(sending)return;
+            try{const d=await call('/messages?cid='+cid);if(!sending)render(d);if($('chatStatus').dataset.net){delete $('chatStatus').dataset.net;say('');}}
+            catch(e){$('chatStatus').dataset.net='1';say('留言區暫時連不上，會自動重試');}
+        }
+        function tick(){
+            clearInterval(timer);timer=null;
+            if(visible&&!document.hidden){load();timer=setInterval(load,8000);}
+        }
+        async function remove(id){
+            try{await call('/messages/'+id,{method:'DELETE',headers:{Authorization:'Bearer '+admin}});load();}
+            catch(e){say(e.data?e.message:'刪除失敗，請再試一次');}
+        }
+
+        // 真人驗證：需要時才載入 Cloudflare Turnstile
+        function setVerify(on){
+            needVerify=on;verify.hidden=!on;
+            if(!on)return;
+            if(widget!==null||tsLoading)return;
+            tsLoading=true;
+            const s=document.createElement('script');
+            s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+            s.onload=()=>{widget=turnstile.render('#chatTurnstile',{sitekey:SITEKEY,theme:'dark',size:verify.clientWidth<300?'compact':'flexible',language:'zh-tw'});};
+            s.onerror=()=>{tsLoading=false;s.remove();say('真人驗證載入失敗，請檢查網路或關掉擋廣告');};
+            document.head.append(s);
+        }
+        $('chatForm').addEventListener('submit',async e=>{
+            e.preventDefault();
+            if(sending)return;
+            const name=nameEl.value.trim(),text=textEl.value.trim();
+            if(!name||!text){say('暱稱和訊息都要填');return;}
+            const token=needVerify&&widget!==null?turnstile.getResponse(widget):'';
+            if(needVerify&&!token){say('請先完成真人驗證');return;}
+            sending=true;btn.disabled=true;say('');
+            store.set('gn_chat_name',name);
+            try{
+                const d=await call('/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cid,name,text,token})});
+                textEl.value='';render(d,true);
+            }catch(err){
+                say(err.data?err.message:'送出失敗，請檢查網路再試一次');
+                if(err.data&&'verify' in err.data)setVerify(err.data.verify);
+            }
+            if(token)turnstile.reset(widget); // 驗證碼只能用一次
+            sending=false;btn.disabled=false;
+        });
+        new IntersectionObserver(es=>{visible=es[es.length-1].isIntersecting;tick();}).observe(card);
+        document.addEventListener('visibilitychange',tick);
+    })();
     </script>
 
     <!-- ✦ 純視覺特效層（不影響任何計算/遊戲邏輯） ✦ -->
@@ -1925,14 +2083,17 @@
         const [dtW, slmW] = document.querySelectorAll('.game-wrapper');
         const tabs = document.createElement('aura-tabs');
         tabs.className = 'g-aura-tabs';
-        tabs.setAttribute('tabs', '貴族計算|龍虎鬥|射龍門');
+        const chat = document.getElementById('chatCard');
+        tabs.setAttribute('tabs', '貴族計算|龍虎鬥|射龍門' + (chat.hidden ? '' : '|留言區'));
         card.before(tabs);
-        fit(tabs, '.stage{min-height:0!important} .line{display:none!important} [role=tabpanel]{display:none!important}');
+        fit(tabs, '.stage{min-height:0!important} .tabs-wrap{width:100%!important;padding-left:8px!important;padding-right:8px!important} .tabs-wrap,.tabs{box-sizing:border-box!important} .tabs{width:100%!important} .tabs button{flex:1!important;min-width:0!important;padding:9px 0!important;letter-spacing:0!important;white-space:nowrap!important} .line{display:none!important} [role=tabpanel]{display:none!important}');
+        if (chat.hidden) tabs.shadowRoot.querySelector('#tab-4')?.setAttribute('hidden', '');
         h.classList.add('tabbed');
         const show = (i) => {
             card.style.display = i === 0 ? '' : 'none';
             dtW.style.display = i === 1 ? '' : 'none';
             slmW.style.display = i === 2 ? '' : 'none';
+            chat.style.display = i === 3 ? '' : 'none';
             if ((i === 1) !== dtOpen) toggleDT();
             if ((i === 2) !== slmOpen) toggleSLM();
         };

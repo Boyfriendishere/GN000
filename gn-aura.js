@@ -1,6 +1,7 @@
 // Aura Clash UI <aura-button> <aura-toast> <aura-meter> <aura-input> <aura-tabs> · MIT · Copyright (c) 2026 Justin Finkelman · https://github.com/finktheartist/aura-clash-ui
 // Custom GN000 build from aura-clash-ui@5097316 src: entry imports those five controls only (src/controls/<name>.js).
 // Patch: in twos motion, aura-gl.js render() and vfx-engine.js render() skip the redraw until the 12 fps frame changes.
+// Patch: aura-tabs markup has a fourth tab button (upstream ships three).
 var Xe=`#version 300 es
 in vec2 aPos;
 out vec2 vUv;
@@ -3975,6 +3976,7 @@ void main() {
       <button role="tab" aria-selected="true" id="tab-1" data-stance="flame">Form 1</button>
       <button role="tab" aria-selected="false" tabindex="-1" id="tab-2" data-stance="volt">Form 2</button>
       <button role="tab" aria-selected="false" tabindex="-1" id="tab-3" data-stance="void">Form 3</button>
+      <button role="tab" aria-selected="false" tabindex="-1" id="tab-4" data-stance="flame">Form 4</button>
     </div>
     <div class="tabpanel" role="tabpanel" aria-labelledby="tab-1">Flame Stance \u2014 relentless solar pressure.</div>
   </div>

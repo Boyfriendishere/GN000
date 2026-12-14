@@ -695,7 +695,8 @@
         :root.tabbed .game-wrapper { margin-top: 0; }
 
         /* 對外連結：每頁最下面一行兩顆小按鈕 */
-        .g-links-row { display: flex; gap: 12px; }
+        .g-links-row { display: flex; flex-wrap: wrap; gap: 12px; }
+        .g-link-cell:first-child { flex-basis: 100%; }
         .g-links-title {
             display: inline-block; margin-bottom: 12px; font: var(--hud); font-size: 0.74rem; letter-spacing: 1px; color: var(--cyan);
             background: var(--ink); padding: 5px 12px 5px 10px; border-left: 4px solid var(--gold-2); transform: skewX(-10deg);
@@ -1149,7 +1150,7 @@
         <p class="chat-note">留言所有人都看得到，30 天後自動刪除</p>
     </div>
 
-    <!-- 對外連結（放在最下面，切到哪個分頁都接在該頁內容後）：GN 的 PISCO 做的村莊遊戲、LINE 紅包通知群 -->
+    <!-- 對外連結（放在最下面，切到哪個分頁都接在該頁內容後）：GN 的 PISCO 做的村莊遊戲、LINE 紅包群兩個 -->
     <nav class="g-links" aria-label="友站連結">
         <div class="g-links-title">友站連結</div>
         <div class="g-links-row">
@@ -1160,6 +1161,10 @@
             <div class="g-link-cell">
                 <a class="g-link g-line" href="https://line.me/ti/g2/BjyE9U1BDN4e-XDbjjLQlHd0NS4imSCfEuNajw" target="_blank" rel="noopener" title="加入 GN紅包群（八方來財），發紅包第一時間通知">🧧 LINE 紅包群</a>
                 <small class="g-link-by">發紅包第一時間通知</small>
+            </div>
+            <div class="g-link-cell">
+                <a class="g-link g-line" href="https://line.me/ti/g2/fOkkqXCHY4MoYHLkMEnrfnEecRuQdjMQVnJzlg" target="_blank" rel="noopener" title="加入 GN紅包部隊（LINE 社群），只搶紅包、盡量不聊天">🧧 LINE 紅包部隊</a>
+                <small class="g-link-by">只搶紅包，建議關靜音</small>
             </div>
         </div>
     </nav>

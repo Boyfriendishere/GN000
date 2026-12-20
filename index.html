@@ -714,6 +714,8 @@
         .g-link:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 3px; }
         .g-village { background: #5bc0ff; color: var(--ink); }
         .g-line { background: #06c755; color: #fff; }
+        .g-topnav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100%; max-width: 480px; margin: 0 auto 12px; position: relative; z-index: 2; font-family: system-ui,'Noto Sans TC',sans-serif; }
+        .g-topnav a { font-size: 0.72rem; font-weight: 800; color: var(--t2); text-decoration: none; padding: 4px 10px; border: 1.5px solid rgba(255,255,255,0.22); border-radius: 4px; background: rgba(0,0,0,0.25); }
         .g-about { max-width: 480px; margin: 26px auto 0; padding: 0 6px; position: relative; z-index: 2; font-family: system-ui,'Noto Sans TC',sans-serif; }
         .g-about h2 { font-size: 0.92rem; font-weight: 900; color: var(--t1, #f6dca6); margin: 18px 0 4px; letter-spacing: 1px; }
         .g-about p { font-size: 0.8rem; line-height: 1.85; color: var(--t2); margin: 0 0 8px; }
@@ -779,6 +781,8 @@
     </style>
 </head>
 <body onload="initAll()">
+
+    <nav class="g-topnav" aria-label="其他工具"><a href="cheatsheet.html">速查表</a><a href="gift-mix.html">禮物組合</a><a href="gift-log.html">送禮累計</a><a href="convert.html">快速換算</a><a href="/">全部工具</a></nav>
 
     <!-- GN000 貴族計算 -->
     <div class="card">
@@ -1162,7 +1166,7 @@
         <p>無加倍時從零升神王約需 7,272,794 罐頭，30 倍加倍讚時約 242,427 罐頭。其他爵位看<a href="tiers.html">爵位花費總表</a>。</p>
         <p>禮物越大越划算，所以結果會建議先用 9999 罐頭的禮物補。想知道實際要送哪幾種禮物各幾顆，用<a href="gift-mix.html">禮物組合計算機</a>。</p>
         <h2>更多工具與對照表</h2>
-        <p><a href="gift-mix.html">禮物組合計算機</a>・<a href="gift-log.html">送禮累計試算</a>・<a href="convert.html">快速換算</a>・<a href="cheatsheet.html">速查表</a><br><a href="tiers.html">爵位花費總表</a>・<a href="multiplier.html">加倍讚比較</a>・<a href="budget.html">預算對照表</a>・<a href="gifts.html">禮物換算</a><br>升<a href="rank-jianke.html">劍客</a>・<a href="rank-qishi.html">騎士</a>・<a href="rank-bojue.html">伯爵</a>・<a href="rank-gongjue.html">公爵</a>・<a href="rank-jiaohuang.html">教皇</a>・<a href="rank-zhizun.html">至尊</a>・<a href="rank-shenwang.html">神王</a>要多少<br><a href="guide.html">新手說明</a>・<a href="faq.html">常見問題</a>・<a href="changelog.html">更新紀錄</a>・<a href="/about.html">關於</a></p>
+        <p><a href="gift-mix.html">禮物組合計算機</a>・<a href="gift-log.html">送禮累計試算</a>・<a href="convert.html">快速換算</a>・<a href="cheatsheet.html">速查表</a><br><a href="tiers.html">爵位花費總表</a>・<a href="multiplier.html">加倍讚比較</a>・<a href="budget.html">預算對照表</a>・<a href="gifts.html">禮物換算</a><br><a href="tiers.html#gongjue">升公爵</a>・<a href="tiers.html#jiaohuang">升教皇</a>・<a href="tiers.html#zhizun">升至尊</a>・<a href="tiers.html#shenwang">升神王</a>要多少<br><a href="guide.html">新手說明</a>・<a href="faq.html">常見問題</a>・<a href="changelog.html">更新紀錄</a>・<a href="/about.html">關於</a></p>
     </section>
     <nav class="g-links" aria-label="友站連結">
         <div class="g-links-title">友站連結</div>

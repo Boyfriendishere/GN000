@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0f24">
-    <title>Goodnight貴族計算</title>
-    <meta name="description" content="貴族爵位升級費用試算、龍虎鬥、射龍門模擬器，娛樂用途">
+    <link rel="canonical" href="https://boyfriendishere.github.io/GN000/">
+    <title>貴族計算機：用確切讚數算升爵位要多少罐頭｜Goodnight貴族計算</title>
+    <meta name="description" content="貴族爵位升級費用試算：選目標爵位與加倍讚倍數，算出還差多少罐頭、要花多少。">
     <meta property="og:title" content="Goodnight貴族計算">
-    <meta property="og:description" content="貴族爵位升級費用試算、龍虎鬥、射龍門模擬器，娛樂用途">
+    <meta property="og:description" content="貴族爵位升級費用試算：選目標爵位與加倍讚倍數，算出還差多少罐頭、要花多少。">
     <meta property="og:image" content="https://boyfriendishere.github.io/GN000/GN-OG-banner.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -784,7 +785,7 @@
 </head>
 <body onload="initAll()">
 
-    <nav class="g-topnav" aria-label="其他工具"><a href="cheatsheet.html">速查表</a><a href="gift-mix.html">禮物組合</a><a href="gift-log.html">送禮累計</a><a href="convert.html">快速換算</a><a href="/">全部工具</a></nav>
+    <nav class="g-topnav" aria-label="其他工具"><a href="tiers.html">花費總表</a><a href="gift-mix.html">禮物組合</a><a href="gift-log.html">送禮累計</a><a href="convert.html">快速換算</a><a href="/">全部工具</a></nav>
 
     <!-- GN000 貴族計算 -->
     <div class="card">
@@ -913,7 +914,17 @@
         </div>
     </div>
 
-    <a class="g-play" href="play.html">玩．龍虎鬥／射龍門 <span>純屬娛樂・另開一頁 →</span></a>
+    <section class="g-about" id="gAbout" aria-label="說明">
+        <h2>這個計算機在算什麼</h2>
+        <p>在 Goodnight 的直播間送禮會累積讚數，讚數夠了就升爵位。填現在的讚數、選目標和加倍讚倍數，就能看到還差多少讚、要幾罐頭、大約多少錢。也可以反過來填預算，看能升到哪一階。第一次用可以先看<a href="guide.html">新手說明</a>。</p>
+        <h2>常用數字</h2>
+        <p>無加倍時從零升神王約需 7,272,794 罐頭，30 倍加倍讚時約 242,427 罐頭。其他爵位看<a href="tiers.html">爵位花費總表</a>，手上這筆錢到得了哪看<a href="budget.html">預算對照表</a>。</p>
+        <p>禮物越大越划算，所以結果會建議先用 9999 禮物補。想知道實際要送哪幾種禮物各幾顆，用<a href="gift-mix.html">禮物組合計算機</a>。</p>
+        <h2>其他工具</h2>
+        <p><a href="gift-mix.html">禮物組合計算機</a>・<a href="gift-log.html">送禮累計試算</a>・<a href="convert.html">快速換算</a><br><a href="faq.html">常見問題</a>・<a href="changelog.html">更新紀錄</a>・<a href="/about.html">關於這個網站</a></p>
+    </section>
+
+    <a class="g-play" href="play.html">小遊戲 <span>純屬娛樂・另開一頁 →</span></a>
 
     <!-- 留言區：群組聊天，後端沒設定時整塊不顯示 -->
     <div class="card chat-card" id="chatCard" hidden>
@@ -930,15 +941,6 @@
     </div>
 
     <!-- 對外連結（放在最下面，切到哪個分頁都接在該頁內容後）：GN 的 PISCO 做的村莊遊戲、LINE 紅包群兩個 -->
-    <section class="g-about" aria-label="說明">
-        <h2>這個計算機在算什麼</h2>
-        <p>送禮會累積讚數，讚數到門檻就升爵位。填現在的讚數、選目標和加倍倍數，就能看到還差多少讚、要幾罐頭、大約多少錢。也可以反過來填預算，看能升到哪一階。</p>
-        <h2>幾個常用數字</h2>
-        <p>無加倍時從零升神王約需 7,272,794 罐頭，30 倍加倍讚時約 242,427 罐頭。其他爵位看<a href="tiers.html">爵位花費總表</a>。</p>
-        <p>禮物越大越划算，所以結果會建議先用 9999 罐頭的禮物補。想知道實際要送哪幾種禮物各幾顆，用<a href="gift-mix.html">禮物組合計算機</a>。</p>
-        <h2>更多工具與對照表</h2>
-        <p><a href="gift-mix.html">禮物組合計算機</a>・<a href="gift-log.html">送禮累計試算</a>・<a href="convert.html">快速換算</a>・<a href="cheatsheet.html">速查表</a><br><a href="tiers.html">爵位花費總表</a>・<a href="multiplier.html">加倍讚比較</a>・<a href="budget.html">預算對照表</a>・<a href="gifts.html">禮物換算</a><br><a href="tiers.html#gongjue">升公爵</a>・<a href="tiers.html#jiaohuang">升教皇</a>・<a href="tiers.html#zhizun">升至尊</a>・<a href="tiers.html#shenwang">升神王</a>要多少<br><a href="guide.html">新手說明</a>・<a href="faq.html">常見問題</a>・<a href="changelog.html">更新紀錄</a>・<a href="/about.html">關於</a></p>
-    </section>
     <nav class="g-links" aria-label="友站連結">
         <div class="g-links-title">友站連結</div>
         <div class="g-links-row">
@@ -1860,15 +1862,17 @@
         const tabs = document.createElement('aura-tabs');
         tabs.className = 'g-aura-tabs';
         const chat = document.getElementById('chatCard');
-        tabs.setAttribute('tabs', '貴族計算|龍虎鬥|射龍門' + (chat.hidden ? '' : '|留言區'));
+        tabs.setAttribute('tabs', '貴族計算|小遊戲' + (chat.hidden ? '' : '|留言區'));
         card.before(tabs);
         fit(tabs, '.stage{min-height:0!important} .tabs-wrap{width:100%!important;padding-left:8px!important;padding-right:8px!important} .tabs-wrap,.tabs{box-sizing:border-box!important} .tabs{width:100%!important} .tabs button{flex:1!important;min-width:0!important;padding:9px 0!important;letter-spacing:0!important;white-space:nowrap!important} .line{display:none!important} [role=tabpanel]{display:none!important}');
-        if (chat.hidden) tabs.shadowRoot.querySelector('#tab-4')?.setAttribute('hidden', '');
+        if (chat.hidden) tabs.shadowRoot.querySelector('#tab-3')?.setAttribute('hidden', '');
+        tabs.shadowRoot.querySelector('#tab-4')?.setAttribute('hidden', '');
         h.classList.add('tabbed');
         const show = (i) => {
-            if (i === 1 || i === 2) { location.href = 'play.html#' + i; return; }
+            if (i === 1) { location.href = 'play.html'; return; }
+            document.getElementById('gAbout').style.display = i === 0 ? '' : 'none';
             card.style.display = i === 0 ? '' : 'none';
-            chat.style.display = i === 3 ? '' : 'none';
+            chat.style.display = i === 2 ? '' : 'none';
         };
         tabs.addEventListener('change', (e) => show(e.detail));
         show(0);
